@@ -125,7 +125,7 @@ export default function CustomerCreditDetails() {
         if (value === null || value === undefined) return "0";
         const num = typeof value === 'string' ? parseFloat(value) : Number(value);
         if (isNaN(num)) return "0";
-        return num.toLocaleString();
+        return num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
     // Helper function to safely get number value
