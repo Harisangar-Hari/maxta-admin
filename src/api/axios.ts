@@ -3,7 +3,8 @@ import axios from "axios";
 
 export const api = axios.create({
   
-  baseURL: "http://localhost:3009/api",
+  // baseURL: "http://localhost:3009/api",
+   baseURL: "https://maxta-api.onrender.com/api",
   withCredentials: true,
 });
 
@@ -22,7 +23,8 @@ let pendingQueue: Array<(token: string | null) => void> = [];
 
 // Bare axios instance for the refresh call — must NOT go through this interceptor
 const bareAxios = axios.create({
-  baseURL: "http://localhost:3009/api",
+  // baseURL: "http://localhost:3009/api",
+  baseURL: "https://maxta-api.onrender.com/api",
  
   withCredentials: true,
 });
