@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 import { useToast } from "../../store/toastStore";
 import { getManualCashEntries } from "../../api/cashDashboard";
+import { exportReportPdf } from "../../utils/reportPdf";
+import { lkr } from "../../utils/money";
 
 const IN_CATEGORIES = [
     "OPENING_CASH",
@@ -222,6 +224,53 @@ export default function CashFlowReport() {
         }
     };
 
+    const exportToPDF = () => {
+        try {
+            if (filtered.length === 0) {
+                showToast("Nothing to export for the current filters", "error");
+                return;
+            }
+
+            exportReportPdf({
+                title: "Cash Flow Report",
+                subtitle: "Cash received (cash in) from the manual cash entries",
+                meta: [
+                    `Date range: ${filters.startDate || "All"} to ${filters.endDate || "All"}`,
+                    `Category: ${filters.category || "All"}`,
+                ],
+                summary: [
+                    { label: "Total Cash In", value: lkr(totalIn) },
+                    { label: "Entries", value: String(count) },
+                    { label: "Average Entry", value: lkr(average) },
+                    { label: "Largest Entry", value: lkr(largest) },
+                ],
+                columns: [
+                    { header: "Date", key: "date", width: 120 },
+                    { header: "Month", key: "month", width: 70 },
+                    { header: "Category", key: "category", width: 130 },
+                    { header: "Description", key: "description", width: 230 },
+                    { header: "Cash In", key: "amount", width: 110, align: "right" },
+                ],
+                rows: filtered.map((row) => ({
+                    date: toDateInput(row.date),
+                    month: row.month,
+                    category: row.category,
+                    description: row.description,
+                    amount: lkr(row.amount),
+                })),
+                totals: {
+                    label: `Total (${filtered.length} entries)`,
+                    cells: { amount: lkr(totalIn) },
+                },
+                filename: `Cash_Flow_Report_${new Date().toISOString().split("T")[0]}.pdf`,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            console.error("PDF export failed:", error);
+            showToast("Failed to export PDF", "error");
+        }
+    };
+
     return (
         <div className="space-y-4">
             <div>
@@ -327,6 +376,19 @@ export default function CashFlowReport() {
                         </button>
                     </div>
                 </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap justify-end gap-2">
+                <button
+                    onClick={exportToPDF}
+                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
+                >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    PDF
+                </button>
             </div>
 
             {/* Table */}

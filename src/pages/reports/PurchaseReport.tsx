@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useToast } from "../../store/toastStore";
 import { getPurchaseReport } from "../../api/reportsApi";
 import * as XLSX from "xlsx";
+import { exportReportPdf } from "../../utils/reportPdf";
+import { lkr } from "../../utils/money";
 
 interface PurchaseItem {
     Id: string;
@@ -126,6 +128,59 @@ export default function PurchaseReport() {
         }
     };
 
+    const exportToPDF = () => {
+        try {
+            exportReportPdf({
+                title: "Purchase Report",
+                subtitle: "Supplier purchases with paid and balance amounts",
+                meta: [
+                    `Date range: ${filters.startDate || "All"} to ${filters.endDate || "All"}`,
+                ],
+                summary: [
+                    { label: "Total Purchases", value: String(filteredData.length) },
+                    { label: "Total Amount", value: lkr(totalAmount) },
+                    { label: "Total Paid", value: lkr(totalPaid) },
+                    { label: "Total Balance", value: lkr(totalBalance) },
+                ],
+                columns: [
+                    { header: "Purchase No", key: "purchase", width: 95 },
+                    { header: "Invoice No", key: "invoice", width: 95 },
+                    { header: "Supplier", key: "supplier", width: 135 },
+                    { header: "Phone", key: "phone", width: 80 },
+                    { header: "Date", key: "date", width: 70 },
+                    { header: "Total", key: "total", width: 90, align: "right" },
+                    { header: "Paid", key: "paid", width: 90, align: "right" },
+                    { header: "Balance", key: "balance", width: 90, align: "right" },
+                    { header: "Items", key: "items", width: 45, align: "center" },
+                ],
+                rows: filteredData.map((item) => ({
+                    purchase: item.PurchaseNumber,
+                    invoice: item.InvoiceNumber,
+                    supplier: item.SupplierName,
+                    phone: item.SupplierPhone || "-",
+                    date: new Date(item.PurchaseDate).toLocaleDateString("en-GB"),
+                    total: lkr(item.GrandTotal),
+                    paid: lkr(item.PaidAmount),
+                    balance: lkr(item.BalanceAmount),
+                    items: item.TotalItems,
+                })),
+                totals: {
+                    label: `Total (${filteredData.length} purchases)`,
+                    cells: {
+                        total: lkr(totalAmount),
+                        paid: lkr(totalPaid),
+                        balance: lkr(totalBalance),
+                    },
+                },
+                filename: `Purchase_Report_${new Date().toISOString().split("T")[0]}.pdf`,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            console.error("PDF export failed:", error);
+            showToast("Failed to export PDF", "error");
+        }
+    };
+
     const totalPurchases = filteredData.length;
     const totalAmount = filteredData.reduce((sum, item) => sum + Number(item.GrandTotal), 0);
     const totalPaid = filteredData.reduce((sum, item) => sum + Number(item.PaidAmount), 0);
@@ -199,6 +254,15 @@ export default function PurchaseReport() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                             Export Excel
+                        </button>
+                        <button
+                            onClick={exportToPDF}
+                            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center gap-2"
+                        >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            PDF
                         </button>
                     </div>
                 </div>

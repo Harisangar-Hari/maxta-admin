@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { useToast } from "../../store/toastStore";
 import { getProfitLossReport } from "../../api/reportsApi";
+import { exportReportPdf } from "../../utils/reportPdf";
+import { lkr, money } from "../../utils/money";
 
 interface ProfitLossData {
     summary: {
@@ -71,6 +73,48 @@ export default function ProfitLossReport() {
     if (!data) return null;
 
     const { summary, sales } = data;
+
+    const exportToPDF = () => {
+        try {
+            exportReportPdf({
+                title: "Profit & Loss Report",
+                subtitle: "Revenue, cost and profit for the selected period",
+                meta: [
+                    `Date range: ${filters.startDate || "All"} to ${filters.endDate || "All"}`,
+                    `Profit margin: ${money(summary.profitMargin)}%`,
+                ],
+                summary: [
+                    { label: "Total Sales", value: String(summary.totalSales) },
+                    { label: "Revenue", value: lkr(summary.totalRevenue) },
+                    { label: "Cost", value: lkr(summary.totalCost) },
+                    { label: "Profit", value: lkr(summary.totalProfit) },
+                ],
+                columns: [
+                    { header: "Invoice", key: "invoice", width: 130 },
+                    { header: "Date", key: "date", width: 90 },
+                    { header: "Type", key: "type", width: 70, align: "center" },
+                    { header: "Items", key: "items", width: 60, align: "center" },
+                    { header: "Amount", key: "amount", width: 110, align: "right" },
+                ],
+                rows: sales.map((sale) => ({
+                    invoice: sale.InvoiceNumber,
+                    date: new Date(sale.CreatedAt).toLocaleDateString("en-GB"),
+                    type: sale.IsCreditSale ? "CREDIT" : "CASH",
+                    items: sale.Items,
+                    amount: lkr(sale.TotalAmount),
+                })),
+                totals: {
+                    label: `Total (${sales.length} sales)`,
+                    cells: { amount: lkr(summary.totalRevenue) },
+                },
+                filename: `Profit_Loss_${new Date().toISOString().split("T")[0]}.pdf`,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            console.error("PDF export failed:", error);
+            showToast("Failed to export PDF", "error");
+        }
+    };
 
     return (
         <div className="space-y-4">
@@ -151,6 +195,19 @@ export default function ProfitLossReport() {
                         </button>
                     </div>
                 </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap justify-end gap-2">
+                <button
+                    onClick={exportToPDF}
+                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
+                >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    PDF
+                </button>
             </div>
 
             {/* Sales List */}

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useToast } from "../../store/toastStore";
 import { getSalesReport, exportSalesToExcel } from "../../api/reportsApi";
 import { getCreditCustomers } from "../../api/customerApi";
+import { exportReportPdf } from "../../utils/reportPdf";
+import { lkr } from "../../utils/money";
 
 interface SaleItem {
     Id: string;
@@ -105,6 +107,58 @@ export default function SalesReport() {
             showToast("Excel exported successfully!", "success");
         } catch (error) {
             showToast("Failed to export Excel", "error");
+        }
+    };
+
+    const handleExportPDF = () => {
+        try {
+            exportReportPdf({
+                title: "Sales Report",
+                subtitle: "Sales invoices with paid and balance amounts",
+                meta: [
+                    `Date range: ${filters.startDate || "All"} to ${filters.endDate || "All"}`,
+                    `Payment mode: ${filters.paymentMode ? filters.paymentMode.toUpperCase() : "All"}`,
+                ],
+                summary: [
+                    { label: "Total Sales", value: String(filteredData.length) },
+                    { label: "Total Amount", value: lkr(totalAmount) },
+                    { label: "Total Paid", value: lkr(totalPaid) },
+                    { label: "Total Balance", value: lkr(totalBalance) },
+                ],
+                columns: [
+                    { header: "Invoice", key: "invoice", width: 110 },
+                    { header: "Customer", key: "customer", width: 150 },
+                    { header: "Phone", key: "phone", width: 85 },
+                    { header: "Date", key: "date", width: 70 },
+                    { header: "Total", key: "total", width: 95, align: "right" },
+                    { header: "Paid", key: "paid", width: 95, align: "right" },
+                    { header: "Balance", key: "balance", width: 95, align: "right" },
+                    { header: "Payment", key: "payment", width: 70, align: "center" },
+                ],
+                rows: filteredData.map((item) => ({
+                    invoice: item.InvoiceNumber,
+                    customer: item.CustomerName,
+                    phone: item.CustomerPhone || "-",
+                    date: new Date(item.CreatedAt).toLocaleDateString("en-GB"),
+                    total: lkr(item.TotalAmount),
+                    paid: lkr(item.PaidAmount),
+                    balance: lkr(item.BalanceAmount),
+                    payment: (item.PaymentMode || "").toUpperCase(),
+                })),
+                totals: {
+                    label: `Total (${filteredData.length} sales)`,
+                    cells: {
+                        total: lkr(totalAmount),
+                        paid: lkr(totalPaid),
+                        balance: lkr(totalBalance),
+                    },
+                },
+                filename: `Sales_Report_${new Date().toISOString().split("T")[0]}.pdf`,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            console.error("PDF export failed:", error);
+            showToast("Failed to export PDF", "error");
         }
     };
 
@@ -227,7 +281,7 @@ export default function SalesReport() {
             </div>
 
             {/* Actions */}
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-end gap-2">
                 <button
                     onClick={handleExportExcel}
                     className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
@@ -236,6 +290,15 @@ export default function SalesReport() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     Export Excel
+                </button>
+                <button
+                    onClick={handleExportPDF}
+                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
+                >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    PDF
                 </button>
             </div>
 

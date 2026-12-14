@@ -11,6 +11,8 @@ import {
     type ChequeReportRow,
     type ChequeReportTotals,
 } from "../../api/reportsApi";
+import { exportReportPdf } from "../../utils/reportPdf";
+import { lkr } from "../../utils/money";
 
 type ChequeReportKind = "credit" | "supplier";
 
@@ -204,6 +206,55 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
         }
     };
 
+    const exportToPDF = () => {
+        try {
+            if (rows.length === 0) {
+                showToast("Nothing to export for the current filters", "error");
+                return;
+            }
+
+            exportReportPdf({
+                title: config.title,
+                subtitle: config.subtitle,
+                meta: [
+                    `Date range: ${filters.startDate || "All"} to ${filters.endDate || "All"}`,
+                    `Status: ${filters.status ? filters.status.toUpperCase() : "All"}`,
+                ],
+                summary: [
+                    { label: "Total Cheques", value: String(totals.TotalCheques) },
+                    { label: "Total Amount", value: lkr(totals.TotalAmount) },
+                    { label: "Pending", value: lkr(totals.PendingAmount) },
+                    { label: "Cleared", value: lkr(totals.ClearedAmount) },
+                ],
+                columns: [
+                    { header: "Date", key: "date", width: 90 },
+                    { header: "Month", key: "month", width: 70 },
+                    { header: config.partyLabel, key: "party", width: 180 },
+                    { header: "Cheque No", key: "cheque", width: 110 },
+                    { header: "Amount", key: "amount", width: 110, align: "right" },
+                    { header: "Status", key: "status", width: 80, align: "center" },
+                ],
+                rows: rows.map((row) => ({
+                    date: new Date(row.ChequeDate).toLocaleDateString("en-GB"),
+                    month: row.Month,
+                    party: row.PartyName,
+                    cheque: row.ChequeNumber,
+                    amount: lkr(row.Amount),
+                    status: (row.Status || "").toUpperCase(),
+                })),
+                totals: {
+                    label: `Total (${rows.length} cheques)`,
+                    cells: { amount: lkr(totals.TotalAmount) },
+                },
+                filename: `${config.fileName}_${new Date().toISOString().split("T")[0]}.pdf`,
+            });
+            showToast("PDF exported successfully!", "success");
+        } catch (error) {
+            console.error("PDF export failed:", error);
+            showToast("Failed to export PDF", "error");
+        }
+    };
+
     return (
         <div className="space-y-4">
             <div>
@@ -290,6 +341,15 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                             Export
+                        </button>
+                        <button
+                            onClick={exportToPDF}
+                            className="flex-1 bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center justify-center gap-2"
+                        >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            PDF
                         </button>
                     </div>
                 </div>

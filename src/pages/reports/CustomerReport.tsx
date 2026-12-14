@@ -8,6 +8,8 @@ import {
     type AgingCustomer,
     type OutstandingInvoice,
 } from "../../api/reportsApi";
+import { exportReportPdf } from "../../utils/reportPdf";
+import { lkr } from "../../utils/money";
 
 type Tab = "summary" | "details";
 
@@ -429,6 +431,128 @@ export default function CustomerReport() {
             showToast("Failed to export", "error");
         }
     };
+    // ---------------- PDF export (follows the active tab) ----------------
+    const exportPdf = () => {
+        try {
+            const fileDate = new Date().toISOString().split("T")[0];
+
+            if (tab === "summary") {
+                if (filteredCustomers.length === 0) {
+                    showToast("Nothing to export for the current filters", "error");
+                    return;
+                }
+                exportReportPdf({
+                    title: "Customer Aging Summary",
+                    subtitle: "Outstanding balance per customer, by aging bucket",
+                    meta: [
+                        `Customer type: ${typeFilter}`,
+                        `Search: ${search.trim() || "-"}`,
+                    ],
+                    summary: [
+                        { label: "Customers", value: String(filteredCustomers.length) },
+                        { label: "Total Outstanding", value: lkr(filteredSummaryTotals.TotalOutstanding) },
+                        {
+                            label: "Over 90 Days",
+                            value: lkr(
+                                filteredSummaryTotals.days91to120 +
+                                filteredSummaryTotals.days121to150 +
+                                filteredSummaryTotals.days151plus,
+                            ),
+                        },
+                        { label: "Critical (>=151)", value: lkr(filteredSummaryTotals.days151plus) },
+                    ],
+                    columns: [
+                        { header: "Customer", key: "customer", width: 200 },
+                        { header: "Phone", key: "phone", width: 90 },
+                        { header: "0-30", key: "d0", width: 78, align: "right" },
+                        { header: "31-60", key: "d31", width: 78, align: "right" },
+                        { header: "61-90", key: "d61", width: 78, align: "right" },
+                        { header: "91-120", key: "d91", width: 78, align: "right" },
+                        { header: "121-150", key: "d121", width: 78, align: "right" },
+                        { header: ">=151", key: "d151", width: 78, align: "right" },
+                        { header: "Total", key: "total", width: 95, align: "right" },
+                    ],
+                    rows: filteredCustomers.map((c) => ({
+                        customer: c.CustomerName,
+                        phone: c.CustomerPhone || "-",
+                        d0: lkr(c.days0to30),
+                        d31: lkr(c.days31to60),
+                        d61: lkr(c.days61to90),
+                        d91: lkr(c.days91to120),
+                        d121: lkr(c.days121to150),
+                        d151: lkr(c.days151plus),
+                        total: lkr(c.TotalOutstanding),
+                    })),
+                    totals: {
+                        label: `Grand Total (${filteredCustomers.length} customers)`,
+                        cells: {
+                            d0: lkr(filteredSummaryTotals.days0to30),
+                            d31: lkr(filteredSummaryTotals.days31to60),
+                            d61: lkr(filteredSummaryTotals.days61to90),
+                            d91: lkr(filteredSummaryTotals.days91to120),
+                            d121: lkr(filteredSummaryTotals.days121to150),
+                            d151: lkr(filteredSummaryTotals.days151plus),
+                            total: lkr(filteredSummaryTotals.TotalOutstanding),
+                        },
+                    },
+                    filename: `Customer_Aging_Summary_${fileDate}.pdf`,
+                });
+            } else {
+                if (filteredInvoices.length === 0) {
+                    showToast("Nothing to export for the current filters", "error");
+                    return;
+                }
+                exportReportPdf({
+                    title: "Outstanding Invoices",
+                    subtitle: "Unpaid invoices with pending amount and age",
+                    meta: [
+                        `Aging bucket: ${bucketFilter}`,
+                        `Search: ${search.trim() || "-"}`,
+                    ],
+                    summary: [
+                        { label: "Invoices", value: String(filteredInvoices.length) },
+                        { label: "Total Amount", value: lkr(filteredInvoiceTotals.TotalAmount) },
+                        { label: "Paid", value: lkr(filteredInvoiceTotals.PaidAmount) },
+                        { label: "Pending", value: lkr(filteredInvoiceTotals.BalanceAmount) },
+                    ],
+                    columns: [
+                        { header: "Customer", key: "customer", width: 170 },
+                        { header: "Phone", key: "phone", width: 85 },
+                        { header: "Date", key: "date", width: 75 },
+                        { header: "Type", key: "type", width: 60, align: "center" },
+                        { header: "Invoice No", key: "invoice", width: 100 },
+                        { header: "Amount", key: "amount", width: 95, align: "right" },
+                        { header: "Pending", key: "pending", width: 95, align: "right" },
+                        { header: "Days", key: "days", width: 50, align: "center" },
+                    ],
+                    rows: filteredInvoices.map((r) => ({
+                        customer: r.CustomerName,
+                        phone: r.CustomerPhone || "-",
+                        date: new Date(r.InvoiceDate).toLocaleDateString("en-GB"),
+                        type: (r.PaymentMode || "").toUpperCase(),
+                        invoice: r.InvoiceNumber,
+                        amount: lkr(r.TotalAmount),
+                        pending: lkr(r.BalanceAmount),
+                        days: r.AgeDays,
+                    })),
+                    totals: {
+                        label: `Grand Total (${filteredInvoices.length} invoices)`,
+                        cells: {
+                            amount: lkr(filteredInvoiceTotals.TotalAmount),
+                            pending: lkr(filteredInvoiceTotals.BalanceAmount),
+                        },
+                    },
+                    filename: `Outstanding_Invoices_${fileDate}.pdf`,
+                });
+            }
+
+            showToast("PDF exported successfully!", "success");
+        } catch (err) {
+            console.error("PDF export failed:", err);
+            showToast("Failed to export PDF", "error");
+        }
+    };
+
     const fmt = (n: number) =>
         n === 0
             ? "—"
@@ -636,6 +760,25 @@ export default function CustomerReport() {
                             />
                         </svg>
                         Export Excel
+                    </button>
+                    <button
+                        onClick={exportPdf}
+                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2"
+                    >
+                        <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                            />
+                        </svg>
+                        PDF
                     </button>
                 </div>
             </div>
