@@ -63,10 +63,10 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+      <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans">
         <div className="max-w-6xl mx-auto space-y-4">
           <div className="h-8 w-56 rounded-lg bg-black/5 animate-pulse" />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="h-24 rounded-2xl bg-black/5 animate-pulse" />
             ))}
@@ -79,14 +79,14 @@ export default function Dashboard() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans flex items-center justify-center">
+      <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans flex items-center justify-center">
         <p className="text-black/40 text-sm">Failed to load dashboard</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+    <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
       <div className="max-w-6xl mx-auto space-y-5">
 
         {/* HEADER */}
@@ -95,7 +95,7 @@ export default function Dashboard() {
         </h1>
 
         {/* KPI CARDS */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <Card icon={<Boxes size={18} />} title="Products" value={data.totalProducts} tone="indigo" />
           <Card icon={<ShoppingCart size={18} />} title="Categories" value={data.totalCategories} tone="neutral" />
           <Card icon={<Receipt size={18} />} title="Today sales" value={`Rs ${data.todaySales}`} tone="green" />
@@ -131,9 +131,9 @@ export default function Dashboard() {
               <Line
                 type="monotone"
                 dataKey="sales"
-                stroke="#0B6E4F"
+                stroke="#A80E33"
                 strokeWidth={2.5}
-                dot={{ r: 3, fill: "#0B6E4F" }}
+                dot={{ r: 3, fill: "#A80E33" }}
                 activeDot={{ r: 5 }}
               />
             </LineChart>
@@ -155,12 +155,12 @@ export default function Dashboard() {
               {topProducts.map((p, i) => (
                 <div key={i} className="flex items-center justify-between py-2.5">
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#F3F6F4] text-[11px] font-mono font-semibold text-black/50 shrink-0">
+                    <span className="w-6 h-6 flex items-center justify-center rounded-full bg-[#F7EAEA] text-[11px] font-mono font-semibold text-black/50 shrink-0">
                       {i + 1}
                     </span>
                     <span className="text-[14px]">{p.name}</span>
                   </div>
-                  <span className="font-mono font-semibold text-[13px] text-[#0B6E4F]">
+                  <span className="font-mono font-semibold text-[13px] text-[#A80E33]">
                     {p.quantity} sold
                   </span>
                 </div>
@@ -202,9 +202,9 @@ export default function Dashboard() {
 /* ================= CARD ================= */
 const TONES: Record<string, { bg: string; text: string }> = {
   neutral: { bg: "bg-black/5", text: "text-black/60" },
-  green: { bg: "bg-[#0B6E4F]/10", text: "text-[#0B6E4F]" },
+  green: { bg: "bg-[#A80E33]/10", text: "text-[#A80E33]" },
   red: { bg: "bg-red-50", text: "text-red-600" },
-  indigo: { bg: "bg-[#4338CA]/10", text: "text-[#4338CA]" },
+  indigo: { bg: "bg-[#7A1436]/10", text: "text-[#7A1436]" },
 };
 
 function Card({

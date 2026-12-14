@@ -17,7 +17,7 @@ type Tab = "draft" | "converted" | "cancelled";
 
 const STATUS_COLORS: Record<QuotationStatus, string> = {
     draft: "bg-amber-100 text-amber-800",
-    converted: "bg-emerald-100 text-emerald-800",
+    converted: "bg-rose-100 text-rose-800",
     cancelled: "bg-gray-100 text-gray-600",
 };
 
@@ -145,7 +145,7 @@ export default function Quotations() {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold text-[#14181C]">
+                    <h1 className="text-2xl font-bold text-[#2A0D14]">
                         Quotations
                     </h1>
                     <p className="text-[13px] text-black/40 mt-0.5">
@@ -154,7 +154,7 @@ export default function Quotations() {
                 </div>
                 <button
                     onClick={openCreate}
-                    className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+                    className="bg-[#A80E33] hover:bg-[#8A0B2A] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
                 >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                         <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -164,12 +164,12 @@ export default function Quotations() {
             </div>
 
             {/* Summary cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Draft
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono">
                         {counts.draft}
                     </p>
                 </div>
@@ -177,7 +177,7 @@ export default function Quotations() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Converted
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-emerald-700">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-rose-700">
                         {counts.converted}
                     </p>
                 </div>
@@ -185,15 +185,15 @@ export default function Quotations() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Cancelled
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-gray-500">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-gray-500">
                         {counts.cancelled}
                     </p>
                 </div>
-                <div className="bg-[#12171A] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#1A0B11] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
                         Draft Value
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-[#4ADE9A]">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-[#E9C46A]">
                         Rs {totalDraftValue.toLocaleString()}
                     </p>
                 </div>
@@ -212,7 +212,7 @@ export default function Quotations() {
                         key={key}
                         onClick={() => setTab(key)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === key
-                                ? "bg-[#14181C] text-white"
+                                ? "bg-[#2A0D14] text-white"
                                 : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -237,7 +237,7 @@ export default function Quotations() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by quotation number, customer, or phone…"
-                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition shadow-sm"
                 />
             </div>
 
@@ -284,10 +284,10 @@ export default function Quotations() {
                                 filtered.map((q) => (
                                     <tr
                                         key={q.Id}
-                                        className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                        className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                                     >
                                         <td className="p-4">
-                                            <p className="font-mono font-semibold text-[#4338CA]">
+                                            <p className="font-mono font-semibold text-[#7A1436]">
                                                 {q.QuotationNumber}
                                             </p>
                                         </td>
@@ -331,7 +331,7 @@ export default function Quotations() {
                                                             onClick={() =>
                                                                 setConvertId(q.Id)
                                                             }
-                                                            className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg font-medium text-[12px] cursor-pointer transition"
+                                                            className="px-3 py-1.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-lg font-medium text-[12px] cursor-pointer transition"
                                                         >
                                                             Convert
                                                         </button>
@@ -339,7 +339,7 @@ export default function Quotations() {
                                                             onClick={() =>
                                                                 openEdit(q.Id)
                                                             }
-                                                            className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg font-medium text-[12px] cursor-pointer transition"
+                                                            className="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg font-medium text-[12px] cursor-pointer transition"
                                                         >
                                                             Edit
                                                         </button>
@@ -379,7 +379,7 @@ export default function Quotations() {
                                                                         `/sales/${q.ConvertedSaleId}`
                                                                     )
                                                                 }
-                                                                className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-[#0B6E4F] rounded-lg font-medium text-[12px] cursor-pointer transition"
+                                                                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-[#A80E33] rounded-lg font-medium text-[12px] cursor-pointer transition"
                                                             >
                                                                 View Sale
                                                             </button>

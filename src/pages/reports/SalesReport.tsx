@@ -123,29 +123,29 @@ export default function SalesReport() {
     return (
         <div className="space-y-4">
             {/* Summary Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Sales</p>
-                    <p className="text-2xl font-bold mt-1">{totalSales}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words">{totalSales}</p>
                 </div>
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#A80E33] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Total Amount</p>
-                    <p className="text-2xl font-bold mt-1 text-white">LKR {totalAmount.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-white">LKR {totalAmount.toFixed(2)}</p>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Paid</p>
-                    <p className="text-2xl font-bold mt-1">LKR {totalPaid.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words">LKR {totalPaid.toFixed(2)}</p>
                 </div>
                 <div className="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Balance</p>
-                    <p className="text-2xl font-bold mt-1 text-red-600">LKR {totalBalance.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-red-600">LKR {totalBalance.toFixed(2)}</p>
                 </div>
             </div>
 
             {/* ✅ Customer Filter Badge */}
             {selectedCustomer && (
-                <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2">
-                    <span className="text-sm text-blue-700">
+                <div className="flex items-center gap-2 bg-purple-50 border border-purple-200 rounded-xl px-4 py-2">
+                    <span className="text-sm text-purple-700">
                         Filtering by customer: <strong>{selectedCustomer.name}</strong> ({selectedCustomer.phone})
                     </span>
                     <button
@@ -153,7 +153,7 @@ export default function SalesReport() {
                             setFilters({ ...filters, customerId: "" });
                             applyFilters();
                         }}
-                        className="ml-auto text-blue-600 hover:text-blue-800 text-sm font-medium"
+                        className="ml-auto text-purple-600 hover:text-purple-800 text-sm font-medium"
                     >
                         ✕ Clear
                     </button>
@@ -169,7 +169,7 @@ export default function SalesReport() {
                             type="date"
                             value={filters.startDate}
                             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div>
@@ -178,7 +178,7 @@ export default function SalesReport() {
                             type="date"
                             value={filters.endDate}
                             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div>
@@ -186,7 +186,7 @@ export default function SalesReport() {
                         <select
                             value={filters.paymentMode}
                             onChange={(e) => setFilters({ ...filters, paymentMode: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition bg-white"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition bg-white"
                         >
                             <option value="">All</option>
                             <option value="cash">Cash</option>
@@ -199,7 +199,7 @@ export default function SalesReport() {
                         <select
                             value={filters.customerId}
                             onChange={(e) => setFilters({ ...filters, customerId: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition bg-white"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition bg-white"
                         >
                             <option value="">All Customers</option>
                             {customers.map((customer) => (
@@ -212,7 +212,7 @@ export default function SalesReport() {
                     <div className="flex items-end gap-2">
                         <button
                             onClick={applyFilters}
-                            className="flex-1 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
+                            className="flex-1 bg-[#A80E33] hover:bg-[#8A0B2A] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
                         >
                             Apply
                         </button>
@@ -230,7 +230,7 @@ export default function SalesReport() {
             <div className="flex justify-end">
                 <button
                     onClick={handleExportExcel}
-                    className="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
+                    className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm flex items-center gap-2"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -268,14 +268,14 @@ export default function SalesReport() {
                                         <td className="px-4 py-3 font-mono text-xs text-gray-500">{item.CustomerPhone || "-"}</td>
                                         <td className="px-4 py-3 text-gray-500">{new Date(item.CreatedAt).toLocaleDateString()}</td>
                                         <td className="px-4 py-3 text-right font-mono">LKR {Number(item.TotalAmount).toFixed(2)}</td>
-                                        <td className="px-4 py-3 text-right font-mono text-green-600">LKR {Number(item.PaidAmount).toFixed(2)}</td>
+                                        <td className="px-4 py-3 text-right font-mono text-rose-600">LKR {Number(item.PaidAmount).toFixed(2)}</td>
                                         <td className="px-4 py-3 text-right font-mono text-red-600">LKR {Number(item.BalanceAmount).toFixed(2)}</td>
                                         <td className="px-4 py-3 text-center">
                                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${item.PaymentMode === "credit"
                                                     ? "bg-purple-100 text-purple-800"
                                                     : item.PaymentMode === "cash"
-                                                        ? "bg-green-100 text-green-800"
-                                                        : "bg-blue-100 text-blue-800"
+                                                        ? "bg-rose-100 text-rose-800"
+                                                        : "bg-purple-100 text-purple-800"
                                                 }`}>
                                                 {item.PaymentMode.toUpperCase()}
                                             </span>

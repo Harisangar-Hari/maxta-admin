@@ -184,19 +184,19 @@ export default function Returns() {
         <div className="space-y-5">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-bold text-[#14181C]">Returns</h1>
+                <h1 className="text-2xl font-bold text-[#2A0D14]">Returns</h1>
                 <p className="text-[13px] text-black/40 mt-0.5">
                     Track returned items, customers, and refund amounts
                 </p>
             </div>
 
             {/* Summary cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Total Returns
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono">
                         {summary.returnCount}
                     </p>
                 </div>
@@ -204,7 +204,7 @@ export default function Returns() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Items Returned
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono">
                         {summary.totalItems}
                     </p>
                 </div>
@@ -212,7 +212,7 @@ export default function Returns() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Total Refunded
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-red-600">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-red-600">
                         Rs {summary.totalRefund.toLocaleString()}
                     </p>
                 </div>
@@ -220,7 +220,7 @@ export default function Returns() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Customers Affected
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono">
                         {summary.uniqueCustomers}
                     </p>
                 </div>
@@ -239,7 +239,7 @@ export default function Returns() {
                         key={key}
                         onClick={() => setTab(key)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === key
-                                ? "bg-[#14181C] text-white"
+                                ? "bg-[#2A0D14] text-white"
                                 : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -259,7 +259,7 @@ export default function Returns() {
                             type="date"
                             value={startDate}
                             onChange={(e) => setStartDate(e.target.value)}
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div>
@@ -270,7 +270,7 @@ export default function Returns() {
                             type="date"
                             value={endDate}
                             onChange={(e) => setEndDate(e.target.value)}
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div className="md:col-span-2">
@@ -282,20 +282,20 @@ export default function Returns() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Invoice, customer, product, barcode…"
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                 </div>
                 <div className="flex gap-2 justify-end">
                     <button
                         onClick={resetFilters}
-                        className="px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                        className="px-4 py-2 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[13px] transition"
                     >
                         Reset
                     </button>
                     <button
                         onClick={applyFilters}
-                        className="px-4 py-2 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[13px] transition"
+                        className="px-4 py-2 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-xl font-medium text-[13px] transition"
                     >
                         Apply Filters
                     </button>
@@ -329,7 +329,7 @@ export default function Returns() {
                                                             `/sales/${r.SaleId}`
                                                         )
                                                     }
-                                                    className="font-mono font-semibold text-[14px] text-[#4338CA] hover:underline cursor-pointer"
+                                                    className="font-mono font-semibold text-[14px] text-[#7A1436] hover:underline cursor-pointer"
                                                 >
                                                     {r.InvoiceNumber || "—"}
                                                 </button>
@@ -447,11 +447,11 @@ export default function Returns() {
                                     {customerGroups.map((c) => (
                                         <tr
                                             key={c.customerId || "walkin"}
-                                            className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                            className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                                         >
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-xs shrink-0">
+                                                    <div className="w-8 h-8 rounded-full bg-[#F7EAEA] flex items-center justify-center text-[#7A1436] font-semibold text-xs shrink-0">
                                                         {c.customerName
                                                             .charAt(0)
                                                             .toUpperCase()}
@@ -529,7 +529,7 @@ export default function Returns() {
                                     {itemGroups.map((it) => (
                                         <tr
                                             key={it.productId}
-                                            className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                            className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                                         >
                                             <td className="px-4 py-3">
                                                 <p className="font-medium text-[13px]">

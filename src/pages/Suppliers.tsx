@@ -32,7 +32,7 @@ export default function Suppliers() {
     );
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-3xl mx-auto space-y-4">
 
                 <div className="flex items-center justify-between">
@@ -67,7 +67,7 @@ export default function Suppliers() {
                             <div
                                 key={s.id}
                                 onClick={() => navigate(`/suppliers/${s.id}`)}
-                                className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 cursor-pointer hover:border-[#4338CA]/30 hover:bg-[#F3F6F4] transition flex items-center justify-between"
+                                className="bg-white p-4 rounded-2xl shadow-sm border border-black/5 cursor-pointer hover:border-[#7A1436]/30 hover:bg-[#F7EAEA] transition flex items-center justify-between"
                             >
                                 <div>
                                     <p className="font-semibold text-[14px]">{s.name}</p>

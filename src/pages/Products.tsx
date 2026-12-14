@@ -364,7 +364,7 @@ export default function Products() {
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#14181C]">
+          <h1 className="text-2xl font-bold text-[#2A0D14]">
             Products
           </h1>
           <p className="text-[13px] text-black/40 mt-0.5">
@@ -376,7 +376,7 @@ export default function Products() {
           {/* ✅ Import Excel Button */}
           <button
             onClick={() => setIsImportModalOpen(true)}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+            className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -388,7 +388,7 @@ export default function Products() {
 
           <button
             onClick={openCreate}
-            className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+            className="bg-[#A80E33] hover:bg-[#8A0B2A] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -411,7 +411,7 @@ export default function Products() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, barcode, SKU, category, or brand..."
-            className="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition bg-white"
+            className="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition bg-white"
           />
           {searchTerm && (
             <button
@@ -453,7 +453,7 @@ export default function Products() {
               className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 space-y-2.5"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="font-semibold text-[#14181C] text-[15px]">
+                <div className="font-semibold text-[#2A0D14] text-[15px]">
                   {p.name}
                 </div>
                 {lowStock && (
@@ -487,7 +487,7 @@ export default function Products() {
               <div className="flex gap-2 pt-2">
                 <button
                   onClick={() => openEdit(p)}
-                  className="flex-1 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 py-2 rounded-xl font-medium text-[13px] cursor-pointer transition"
+                  className="flex-1 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 py-2 rounded-xl font-medium text-[13px] cursor-pointer transition"
                 >
                   Edit
                 </button>
@@ -537,7 +537,7 @@ export default function Products() {
               return (
                 <tr
                   key={p.id}
-                  className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                  className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                 >
                   <td className="p-4">
                     {p.imageUrl ? (
@@ -547,12 +547,12 @@ export default function Products() {
                         className="w-10 h-10 rounded-lg object-cover border border-black/10"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-lg bg-[#F3F6F4] flex items-center justify-center text-black/30 text-xs">
+                      <div className="w-10 h-10 rounded-lg bg-[#F7EAEA] flex items-center justify-center text-black/30 text-xs">
                         —
                       </div>
                     )}
                   </td>
-                  <td className="p-4 font-medium text-[#14181C]">
+                  <td className="p-4 font-medium text-[#2A0D14]">
                     {p.name}
                   </td>
 
@@ -580,7 +580,7 @@ export default function Products() {
                     <div className="flex gap-2 justify-end">
                       <button
                         onClick={() => openEdit(p)}
-                        className="px-3 py-1.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-lg font-medium cursor-pointer transition"
+                        className="px-3 py-1.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-lg font-medium cursor-pointer transition"
                       >
                         Edit
                       </button>
@@ -606,7 +606,7 @@ export default function Products() {
           <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] shadow-xl flex flex-col">
             {/* HEADER */}
             <div className="p-6 border-b border-black/5">
-              <h2 className="text-lg font-semibold text-[#14181C]">
+              <h2 className="text-lg font-semibold text-[#2A0D14]">
                 {editId ? "Edit product" : "Add product"}
               </h2>
             </div>
@@ -628,14 +628,14 @@ export default function Products() {
             <div className="flex justify-end gap-2 p-6 border-t border-black/5">
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px]"
+                className="px-4 py-2.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[14px]"
               >
                 Cancel
               </button>
 
               <button
                 onClick={handleSubmit}
-                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px]"
+                className="px-4 py-2.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-xl font-medium text-[14px]"
               >
                 Save
               </button>

@@ -7,7 +7,7 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-gray-100 ">
+    <div className="flex h-screen bg-[#F9EFEE] ">
 
       {/* ================= SIDEBAR ================= */}
       {open && (
@@ -45,7 +45,7 @@ export default function Layout() {
         </div>
 
         {/* ================= PAGE CONTENT ================= */}
-        <main className="flex-1 overflow-y-auto bg-gray-100">
+        <main className="flex-1 overflow-y-auto bg-[#F9EFEE]">
 
           {/* 🔥 THIS FIXES YOUR “EDGE TO EDGE UI” ISSUE */}
           <div className="max-w-7xl mx-auto p-4 md:p-6 space-y-4">

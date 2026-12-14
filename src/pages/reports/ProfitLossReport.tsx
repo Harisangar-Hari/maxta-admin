@@ -75,22 +75,22 @@ export default function ProfitLossReport() {
     return (
         <div className="space-y-4">
             {/* Summary Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Sales</p>
-                    <p className="text-2xl font-bold mt-1">{summary.totalSales}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words">{summary.totalSales}</p>
                 </div>
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#A80E33] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Revenue</p>
-                    <p className="text-2xl font-bold mt-1 text-white">LKR {summary.totalRevenue.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-white">LKR {summary.totalRevenue.toFixed(2)}</p>
                 </div>
                 <div className="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Cost</p>
-                    <p className="text-2xl font-bold mt-1 text-red-600">LKR {summary.totalCost.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-red-600">LKR {summary.totalCost.toFixed(2)}</p>
                 </div>
-                <div className={`rounded-2xl p-4 shadow-sm ${summary.totalProfit > 0 ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
+                <div className={`rounded-2xl p-4 shadow-sm ${summary.totalProfit > 0 ? "bg-rose-50 border border-rose-200" : "bg-red-50 border border-red-200"}`}>
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Profit</p>
-                    <p className={`text-2xl font-bold mt-1 ${summary.totalProfit > 0 ? "text-green-600" : "text-red-600"}`}>
+                    <p className={`text-lg sm:text-2xl font-bold mt-1 leading-tight break-words ${summary.totalProfit > 0 ? "text-rose-600" : "text-red-600"}`}>
                         LKR {summary.totalProfit.toFixed(2)}
                     </p>
                     <p className="text-xs text-gray-500 mt-0.5">{summary.profitMargin.toFixed(1)}% margin</p>
@@ -98,7 +98,7 @@ export default function ProfitLossReport() {
             </div>
 
             {/* Additional Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-3 text-center">
                     <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">Cash Sales</p>
                     <p className="text-lg font-bold mt-0.5">{summary.totalCashSales}</p>
@@ -124,7 +124,7 @@ export default function ProfitLossReport() {
                             type="date"
                             value={filters.startDate}
                             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div>
@@ -133,13 +133,13 @@ export default function ProfitLossReport() {
                             type="date"
                             value={filters.endDate}
                             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div className="flex items-end gap-2">
                         <button
                             onClick={applyFilters}
-                            className="flex-1 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
+                            className="flex-1 bg-[#A80E33] hover:bg-[#8A0B2A] text-white px-4 py-2 rounded-xl font-medium text-sm transition"
                         >
                             Apply
                         </button>
@@ -178,7 +178,7 @@ export default function ProfitLossReport() {
                                         <td className="px-4 py-3 text-gray-500">{new Date(sale.CreatedAt).toLocaleDateString()}</td>
                                         <td className="px-4 py-3 text-right font-mono">LKR {Number(sale.TotalAmount).toFixed(2)}</td>
                                         <td className="px-4 py-3 text-center">
-                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${sale.IsCreditSale ? "bg-purple-100 text-purple-800" : "bg-green-100 text-green-800"
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${sale.IsCreditSale ? "bg-purple-100 text-purple-800" : "bg-rose-100 text-rose-800"
                                                 }`}>
                                                 {sale.IsCreditSale ? "Credit" : "Cash"}
                                             </span>

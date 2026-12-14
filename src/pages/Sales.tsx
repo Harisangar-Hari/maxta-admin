@@ -81,9 +81,9 @@ export default function Sales() {
   const statusColor = (s: any) => {
     if (isCancelled(s.status)) return "bg-gray-100 text-gray-600"; // Cancelled
     if (isReturned(s.status)) return "bg-red-50 text-red-600"; // Returned
-    if (isCompleted(s.status)) return "bg-emerald-50 text-[#0B6E4F]"; // Completed
+    if (isCompleted(s.status)) return "bg-rose-50 text-[#A80E33]"; // Completed
     if (s.status === 1 || (s.balanceAmount > 0 && s.paidAmount > 0)) return "bg-amber-50 text-amber-700"; // Partial
-    if (s.balanceAmount === 0) return "bg-emerald-50 text-[#0B6E4F]"; // Paid
+    if (s.balanceAmount === 0) return "bg-rose-50 text-[#A80E33]"; // Paid
     return "bg-red-50 text-red-600"; // Unpaid
   };
 
@@ -99,7 +99,7 @@ export default function Sales() {
 
   if (loading) {
     return (
-      <div className="p-4 md:p-6 space-y-3 bg-[#EEF1EF] min-h-screen">
+      <div className="p-4 md:p-6 space-y-3 bg-[#F9EFEE] min-h-screen">
         {[...Array(6)].map((_, i) => (
           <div
             key={i}
@@ -111,7 +111,7 @@ export default function Sales() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+    <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
       <div className="max-w-4xl mx-auto space-y-5">
 
         <div>
@@ -130,17 +130,18 @@ export default function Sales() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Invoice, customer, or product name…"
-              className="w-full border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+              className="w-full border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition shadow-sm"
             />
           </div>
 
-          <div className="relative">
+          <div className="flex gap-2">
+          <div className="relative flex-1 md:flex-none">
             <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm cursor-pointer"
+              className="border border-black/10 bg-white p-3 pl-10 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition shadow-sm cursor-pointer"
             />
           </div>
 
@@ -149,11 +150,12 @@ export default function Sales() {
               setSearch("");
               setDate("");
             }}
-            className="flex items-center gap-1.5 bg-white hover:bg-[#F3F6F4] border border-black/10 text-black/60 px-4 rounded-xl text-[14px] font-medium cursor-pointer transition shadow-sm shrink-0"
+            className="flex items-center justify-center gap-1.5 bg-white hover:bg-[#F7EAEA] border border-black/10 text-black/60 px-4 py-3 rounded-xl text-[14px] font-medium cursor-pointer transition shadow-sm shrink-0"
           >
             <X className="w-4 h-4" />
             Reset
           </button>
+          </div>
 
         </div>
 
@@ -217,7 +219,7 @@ export default function Sales() {
                     if (!matchedItem || matchedByOther) return null;
 
                     return (
-                      <span className="text-[10px] font-mono bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full mt-1 inline-block">
+                      <span className="text-[10px] font-mono bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full mt-1 inline-block">
                         📦 {matchedItem.productName}
                       </span>
                     );

@@ -24,12 +24,12 @@ export default function PurchaseInvoices() {
     };
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-5xl mx-auto space-y-5">
 
                 {/* HEADER */}
                 <div>
-                    <h1 className="text-2xl font-bold text-[#14181C]">
+                    <h1 className="text-2xl font-bold text-[#2A0D14]">
                         Purchase invoices
                     </h1>
                     <p className="text-[13px] text-black/40 mt-0.5">
@@ -52,7 +52,7 @@ export default function PurchaseInvoices() {
                             className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 space-y-2.5"
                         >
                             <div className="flex items-start justify-between gap-2">
-                                <div className="font-semibold text-[#14181C] text-[15px] font-mono">
+                                <div className="font-semibold text-[#2A0D14] text-[15px] font-mono">
                                     {p.invoiceNumber}
                                 </div>
                                 <span className="text-[11px] text-black/40 shrink-0">
@@ -66,7 +66,7 @@ export default function PurchaseInvoices() {
 
                             <div className="flex justify-between text-sm pt-1">
                                 <span className="text-black/40 text-[12px] uppercase tracking-wide font-semibold">Total</span>
-                                <span className="font-mono font-semibold text-[#0B6E4F]">Rs {p.grandTotal}</span>
+                                <span className="font-mono font-semibold text-[#A80E33]">Rs {p.grandTotal}</span>
                             </div>
 
                             <div className="flex justify-between text-sm">
@@ -105,15 +105,15 @@ export default function PurchaseInvoices() {
                             {data.map(p => (
                                 <tr
                                     key={p.id}
-                                    className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                    className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                                 >
-                                    <td className="p-4 font-mono font-medium text-[#14181C]">
+                                    <td className="p-4 font-mono font-medium text-[#2A0D14]">
                                         {p.invoiceNumber}
                                     </td>
 
                                     <td className="text-black/60">{p.supplierName}</td>
 
-                                    <td className="font-mono font-semibold text-[#0B6E4F]">
+                                    <td className="font-mono font-semibold text-[#A80E33]">
                                         Rs {p.grandTotal}
                                     </td>
 

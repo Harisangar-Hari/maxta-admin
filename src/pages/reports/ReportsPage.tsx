@@ -125,7 +125,7 @@ export default function ReportsPage() {
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-bold text-[#14181C]">Reports</h1>
+                        <h1 className="text-2xl font-bold text-[#2A0D14]">Reports</h1>
                         <p className="text-sm text-black/40 mt-0.5">
                             View and export business reports
                         </p>
@@ -157,7 +157,7 @@ export default function ReportsPage() {
                                     key={tab.id}
                                     onClick={() => handleTabChange(tab.id)}
                                     className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-colors ${activeTab === tab.id
-                                        ? "bg-[#0B6E4F] text-white"
+                                        ? "bg-[#A80E33] text-white"
                                         : "hover:bg-gray-50 text-gray-700"
                                         }`}
                                 >
@@ -176,7 +176,7 @@ export default function ReportsPage() {
                             key={tab.id}
                             onClick={() => handleTabChange(tab.id)}
                             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${activeTab === tab.id
-                                ? "bg-[#0B6E4F] text-white shadow-sm"
+                                ? "bg-[#A80E33] text-white shadow-sm"
                                 : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                                 }`}
                         >

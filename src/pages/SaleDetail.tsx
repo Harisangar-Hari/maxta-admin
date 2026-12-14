@@ -70,9 +70,9 @@ export default function SaleDetail() {
     const getStatusColor = () => {
         if (isCancelled()) return "bg-gray-100 text-gray-600";
         if (isReturned()) return "bg-red-50 text-red-600";
-        if (isCompleted()) return "bg-emerald-50 text-[#0B6E4F]";
+        if (isCompleted()) return "bg-rose-50 text-[#A80E33]";
         if (sale?.balanceAmount > 0 && sale?.paidAmount > 0) return "bg-amber-50 text-amber-700";
-        if (sale?.balanceAmount === 0) return "bg-emerald-50 text-[#0B6E4F]";
+        if (sale?.balanceAmount === 0) return "bg-rose-50 text-[#A80E33]";
         return "bg-red-50 text-red-600";
     };
     const statusLabel = getStatus();
@@ -537,7 +537,7 @@ export default function SaleDetail() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6">
+            <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6">
                 <div className="max-w-3xl mx-auto space-y-3">
                     {[...Array(4)].map((_, i) => (
                         <div key={i} className="h-16 rounded-2xl bg-black/5 animate-pulse" />
@@ -549,12 +549,12 @@ export default function SaleDetail() {
 
     if (!sale) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] flex items-center justify-center p-6">
+            <div className="min-h-screen bg-[#F9EFEE] flex items-center justify-center p-6">
                 <div className="text-center">
                     <p className="text-black/40 text-sm">Invoice not found</p>
                     <button
                         onClick={() => navigate(-1)}
-                        className="mt-3 text-[#4338CA] text-sm font-medium hover:underline cursor-pointer"
+                        className="mt-3 text-[#7A1436] text-sm font-medium hover:underline cursor-pointer"
                     >
                         Go back
                     </button>
@@ -657,7 +657,7 @@ export default function SaleDetail() {
     };
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-3xl mx-auto space-y-5">
 
                 {/* HEADER */}
@@ -683,7 +683,7 @@ export default function SaleDetail() {
                         </span>
 
                         {isEditing && (
-                            <span className="text-[10px] font-mono bg-blue-100 text-blue-600 px-2 py-1 rounded-full">
+                            <span className="text-[10px] font-mono bg-purple-100 text-purple-600 px-2 py-1 rounded-full">
                                 ✏️ Editing
                             </span>
                         )}
@@ -693,7 +693,7 @@ export default function SaleDetail() {
                         {canEdit && !isEditing && (
                             <button
                                 onClick={startEditing}
-                                className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 cursor-pointer transition shadow-sm"
+                                className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-purple-600 text-white hover:bg-purple-700 cursor-pointer transition shadow-sm"
                             >
                                 ✏️ Edit Invoice
                             </button>
@@ -704,7 +704,7 @@ export default function SaleDetail() {
                                 <button
                                     onClick={handleSaveEdits}
                                     disabled={editLoading || Object.keys(editedItems).length > 0}
-                                    className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700 cursor-pointer transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 cursor-pointer transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {editLoading ? "Saving..." : "💾 Save Changes"}
                                 </button>
@@ -721,7 +721,7 @@ export default function SaleDetail() {
                         {!isReturnedStatus && !isCancelledStatus && sale.balanceAmount > 0 && !isEditing && (
                             <button
                                 onClick={() => navigate(`/sales/${sale.id}/pay-credit`)}
-                                className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 cursor-pointer transition"
+                                className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-purple-50 text-purple-600 hover:bg-purple-100 cursor-pointer transition"
                             >
                                 Pay Credit
                             </button>
@@ -731,7 +731,7 @@ export default function SaleDetail() {
                         {canCollectDelivery && !isEditing && (
                             <button
                                 onClick={openDeliveryModal}
-                                className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer transition shadow-sm"
+                                className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 cursor-pointer transition shadow-sm"
                             >
                                 🚚 Delivery Collection
                             </button>
@@ -748,21 +748,21 @@ export default function SaleDetail() {
 
                         <button
                             onClick={handlePrint}
-                            className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-[#4338CA] text-white hover:bg-[#3730A3] cursor-pointer transition shadow-sm"
+                            className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-[#7A1436] text-white hover:bg-[#5F0F29] cursor-pointer transition shadow-sm"
                         >
                             🖨️ Print A4
                         </button>
 
                         <button
                             onClick={handleDownloadPdf}
-                            className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer transition shadow-sm"
+                            className="text-[13px] font-medium px-3.5 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 cursor-pointer transition shadow-sm"
                         >
                             📥 Download PDF
                         </button>
 
                         <button
                             onClick={() => navigate(-1)}
-                            className="text-[13px] font-medium bg-white border border-black/10 text-black/60 px-3.5 py-2 rounded-xl hover:bg-[#F3F6F4] cursor-pointer transition shadow-sm"
+                            className="text-[13px] font-medium bg-white border border-black/10 text-black/60 px-3.5 py-2 rounded-xl hover:bg-[#F7EAEA] cursor-pointer transition shadow-sm"
                         >
                             Back
                         </button>
@@ -772,7 +772,7 @@ export default function SaleDetail() {
                 {/* CUSTOMER INFO */}
                 {sale.customer && (
                     <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-4 flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-sm shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-[#F7EAEA] flex items-center justify-center text-[#7A1436] font-semibold text-sm shrink-0">
                             {(sale.customer.name || "?").charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -802,12 +802,12 @@ export default function SaleDetail() {
                                         handleDiscountChange(val);
                                     }
                                 }}
-                                className="border border-gray-300 rounded-xl px-3 py-2 w-24 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-gray-300 rounded-xl px-3 py-2 w-24 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                             <span className="text-sm text-black/40">%</span>
 
                             {editedInvoiceDiscount > 0 && (
-                                <span className="text-sm text-green-600">
+                                <span className="text-sm text-rose-600">
                                     = Rs {(((sale.totalAmount || 0) + (sale.invoiceDiscountAmount || 0)) * editedInvoiceDiscount / 100).toFixed(2)}
                                 </span>
                             )}
@@ -815,7 +815,7 @@ export default function SaleDetail() {
                             <button
                                 onClick={handleSaveInvoiceDiscount}
                                 disabled={editLoading}
-                                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition disabled:opacity-50"
+                                className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition disabled:opacity-50"
                             >
                                 Update Discount
                             </button>
@@ -837,7 +837,7 @@ export default function SaleDetail() {
                                 type="date"
                                 value={editedDate}
                                 onChange={(e) => setEditedDate(e.target.value)}
-                                className="border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                             <span className="text-xs text-black/40">
                                 Original: {sale.createdAt ? new Date(sale.createdAt).toLocaleDateString() : 'N/A'}
@@ -853,7 +853,7 @@ export default function SaleDetail() {
                             Items {isEditing && "(Click edit to modify)"}
                         </p>
                         {isEditing && (
-                            <span className="text-[11px] text-blue-600">
+                            <span className="text-[11px] text-purple-600">
                                 {sale.items?.length || 0} items
                             </span>
                         )}
@@ -914,7 +914,7 @@ export default function SaleDetail() {
                                                         <button
                                                             onClick={() => handleUpdateItem(itemId)}
                                                             disabled={editLoading}
-                                                            className="text-xs bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700 disabled:opacity-50"
+                                                            className="text-xs bg-rose-600 text-white px-2 py-1 rounded hover:bg-rose-700 disabled:opacity-50"
                                                         >
                                                             Save
                                                         </button>
@@ -948,7 +948,7 @@ export default function SaleDetail() {
                                                             const correctId = item.id || item.saleItemId;
                                                             startEditingItem(correctId, qty, discount, unitPrice);
                                                         }}
-                                                        className="text-[10px] text-blue-600 hover:underline"
+                                                        className="text-[10px] text-purple-600 hover:underline"
                                                     >
                                                         Edit
                                                     </button>
@@ -982,7 +982,7 @@ export default function SaleDetail() {
                                     value={searchTerm}
                                     onChange={(e) => handleSearch(e.target.value)}
                                     placeholder="Search products to add..."
-                                    className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     onFocus={() => {
                                         if (searchTerm.trim() && searchResults.length > 0) {
                                             setShowSearchResults(true);
@@ -1003,7 +1003,7 @@ export default function SaleDetail() {
                                                 className="px-4 py-2 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-0 flex justify-between items-center"
                                             >
                                                 <span>{product.name}</span>
-                                                <span className="text-sm font-mono text-[#0B6E4F]">
+                                                <span className="text-sm font-mono text-[#A80E33]">
                                                     Rs {product.price}
                                                 </span>
                                             </div>
@@ -1016,7 +1016,7 @@ export default function SaleDetail() {
                 </div>
 
                 {/* PAYMENT SUMMARY */}
-                <div className="bg-[#12171A] rounded-2xl p-5 shadow-sm space-y-3">
+                <div className="bg-[#1A0B11] rounded-2xl p-5 shadow-sm space-y-3">
                     <div className="flex justify-between items-center">
                         <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">SubTotal</span>
                         <span className="font-mono font-semibold text-[15px] text-white/80">Rs {(sale.subTotal || 0).toFixed(2)}</span>
@@ -1036,7 +1036,7 @@ export default function SaleDetail() {
 
                     <div className="flex justify-between items-center">
                         <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">Paid</span>
-                        <span className="font-mono text-[15px] text-[#4ADE9A]">
+                        <span className="font-mono text-[15px] text-[#E9C46A]">
                             Rs {(sale.paidAmount || 0).toFixed(2)}
                         </span>
                     </div>
@@ -1047,8 +1047,8 @@ export default function SaleDetail() {
                         <p className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">Balance</p>
                         <p
                             className={`mt-1 font-mono text-3xl font-semibold tabular-nums ${(sale.balanceAmount || 0) > 0
-                                ? "text-[#F87171] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]"
-                                : "text-[#4ADE9A] [text-shadow:0_0_18px_rgba(74,222,154,0.35)]"
+                                ? "text-[#FF8E8E] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]"
+                                : "text-[#E9C46A] [text-shadow:0_0_18px_rgba(233,196,106,0.35)]"
                                 }`}
                         >
                             Rs {(sale.balanceAmount || 0).toFixed(2)}
@@ -1081,7 +1081,7 @@ export default function SaleDetail() {
                                             {p.status && ` • ${p.status}`}
                                         </span>
                                     </div>
-                                    <span className="font-mono font-medium text-[14px] text-[#0B6E4F]">
+                                    <span className="font-mono font-medium text-[14px] text-[#A80E33]">
                                         Rs {(p.amount || 0).toFixed(2)}
                                     </span>
                                 </div>
@@ -1110,7 +1110,7 @@ export default function SaleDetail() {
                                         {new Date(p.paidAt).toLocaleString()}
                                         {p.note && <span className="ml-2 text-black/30 text-[11px]">({p.note})</span>}
                                     </span>
-                                    <span className="font-mono font-medium text-[#0B6E4F]">
+                                    <span className="font-mono font-medium text-[#A80E33]">
                                         Rs {(p.amount || 0).toFixed(2)}
                                     </span>
                                 </div>
@@ -1127,7 +1127,7 @@ export default function SaleDetail() {
                     <div className="bg-white rounded-2xl w-full max-w-md shadow-xl flex flex-col">
                         <div className="p-5 border-b border-black/5 flex items-center justify-between">
                             <div>
-                                <h2 className="text-lg font-semibold text-[#14181C]">
+                                <h2 className="text-lg font-semibold text-[#2A0D14]">
                                     Delivery Collection
                                 </h2>
                                 <p className="text-[12px] text-black/40 mt-0.5 font-mono">
@@ -1162,7 +1162,7 @@ export default function SaleDetail() {
                                         <span className="text-black/60">
                                             Already Paid
                                         </span>
-                                        <span className="font-mono text-emerald-600">
+                                        <span className="font-mono text-rose-600">
                                             Rs{" "}
                                             {Number(
                                                 sale.paidAmount || 0
@@ -1197,7 +1197,7 @@ export default function SaleDetail() {
                                                 handleDeliveryPercentChange(p)
                                             }
                                             className={`flex-1 py-2 rounded-xl text-sm font-semibold transition border ${deliveryPercent === p
-                                                    ? "bg-[#0B6E4F] text-white border-[#0B6E4F]"
+                                                    ? "bg-[#A80E33] text-white border-[#A80E33]"
                                                     : "bg-white text-black/60 border-black/10 hover:bg-gray-50"
                                                 }`}
                                         >
@@ -1215,12 +1215,12 @@ export default function SaleDetail() {
                                                 Number(e.target.value) || 0
                                             )
                                         }
-                                        className="w-20 text-center border border-black/10 bg-white rounded-xl py-2 font-mono text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-20 text-center border border-black/10 bg-white rounded-xl py-2 font-mono text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     />
                                 </div>
 
                                 {/* Discount computation preview */}
-                                <div className="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[12px] text-blue-900 space-y-0.5">
+                                <div className="bg-purple-50 border border-purple-200 rounded-xl p-2.5 text-[12px] text-purple-900 space-y-0.5">
                                     <div className="flex justify-between">
                                         <span>Discount amount</span>
                                         <span className="font-mono">
@@ -1236,7 +1236,7 @@ export default function SaleDetail() {
                                             ).toFixed(2)}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between font-semibold border-t border-blue-200 pt-1 mt-1">
+                                    <div className="flex justify-between font-semibold border-t border-purple-200 pt-1 mt-1">
                                         <span>New Total</span>
                                         <span className="font-mono">
                                             Rs{" "}
@@ -1269,7 +1269,7 @@ export default function SaleDetail() {
                                         setDeliveryCash(Number(e.target.value))
                                     }
                                     placeholder="0.00"
-                                    className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 font-mono text-lg font-bold outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 font-mono text-lg font-bold outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                 />
                                 <div className="flex justify-between items-center mt-1">
                                     <button
@@ -1285,7 +1285,7 @@ export default function SaleDetail() {
                                                 ) / 100;
                                             setDeliveryCash(total - discount);
                                         }}
-                                        className="text-[11px] text-[#0B6E4F] font-medium hover:underline"
+                                        className="text-[11px] text-[#A80E33] font-medium hover:underline"
                                     >
                                         Set to new total
                                     </button>
@@ -1328,7 +1328,7 @@ export default function SaleDetail() {
                                         setDeliveryCollectedBy(e.target.value)
                                     }
                                     placeholder="e.g. Delivery Team A"
-                                    className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                 />
                             </div>
 
@@ -1344,7 +1344,7 @@ export default function SaleDetail() {
                                     }
                                     rows={2}
                                     placeholder="Any remarks…"
-                                    className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition resize-none"
+                                    className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition resize-none"
                                 />
                             </div>
                         </div>
@@ -1353,7 +1353,7 @@ export default function SaleDetail() {
                             <button
                                 onClick={() => setShowDeliveryModal(false)}
                                 disabled={deliverySubmitting}
-                                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
+                                className="px-4 py-2.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
                             >
                                 Cancel
                             </button>
@@ -1371,7 +1371,7 @@ export default function SaleDetail() {
                                     ) /
                                     100
                                 }
-                                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {deliverySubmitting
                                     ? "Recording…"

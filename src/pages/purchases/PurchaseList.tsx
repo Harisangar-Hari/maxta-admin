@@ -24,8 +24,8 @@ type StatusFilter = "all" | "pending" | "completed" | "cancelled";
 
 const STATUS_LABELS: Record<number, { label: string; color: string }> = {
     0: { label: "Pending", color: "bg-amber-100 text-amber-800" },
-    1: { label: "Partial", color: "bg-blue-100 text-blue-800" },
-    2: { label: "Completed", color: "bg-emerald-100 text-emerald-800" },
+    1: { label: "Partial", color: "bg-purple-100 text-purple-800" },
+    2: { label: "Completed", color: "bg-rose-100 text-rose-800" },
     3: { label: "Cancelled", color: "bg-gray-100 text-gray-600" },
 };
 
@@ -159,9 +159,9 @@ export default function PurchaseList() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 space-y-3">
+            <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 space-y-3">
                 <div className="h-10 w-64 rounded-xl bg-black/5 animate-pulse" />
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                     {[...Array(4)].map((_, i) => (
                         <div
                             key={i}
@@ -180,7 +180,7 @@ export default function PurchaseList() {
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-5xl mx-auto space-y-5">
                 {/* HEADER */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -197,7 +197,7 @@ export default function PurchaseList() {
                     {hasActiveFilters && (
                         <button
                             onClick={resetFilters}
-                            className="text-[13px] font-medium text-[#4338CA] hover:underline cursor-pointer"
+                            className="text-[13px] font-medium text-[#7A1436] hover:underline cursor-pointer"
                         >
                             Clear all filters
                         </button>
@@ -205,12 +205,12 @@ export default function PurchaseList() {
                 </div>
 
                 {/* SUMMARY CARDS */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                     <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
                         <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                             Invoices
                         </p>
-                        <p className="text-2xl font-bold mt-1 font-mono">
+                        <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono">
                             {filtered.length}
                         </p>
                         <p className="text-[11px] text-black/40 mt-0.5">
@@ -218,11 +218,11 @@ export default function PurchaseList() {
                         </p>
                     </div>
 
-                    <div className="bg-[#12171A] rounded-2xl p-4 shadow-sm">
+                    <div className="bg-[#1A0B11] rounded-2xl p-4 shadow-sm">
                         <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
                             Total Value
                         </p>
-                        <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-[#4ADE9A]">
+                        <p className="text-xl md:text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-[#E9C46A]">
                             Rs {totals.grand.toLocaleString()}
                         </p>
                     </div>
@@ -231,7 +231,7 @@ export default function PurchaseList() {
                         <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                             Total Paid
                         </p>
-                        <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-emerald-600">
+                        <p className="text-xl md:text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-rose-600">
                             Rs {totals.paid.toLocaleString()}
                         </p>
                     </div>
@@ -240,7 +240,7 @@ export default function PurchaseList() {
                         <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                             Outstanding
                         </p>
-                        <p className="text-xl md:text-2xl font-bold mt-1 font-mono text-red-600">
+                        <p className="text-xl md:text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-red-600">
                             Rs {totals.balance.toLocaleString()}
                         </p>
                     </div>
@@ -283,7 +283,7 @@ export default function PurchaseList() {
                                         setSearch(e.target.value)
                                     }
                                     placeholder="Invoice, purchase #, supplier name/phone…"
-                                    className="w-full border border-black/10 bg-white rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 bg-white rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                 />
                             </div>
                         </div>
@@ -300,7 +300,7 @@ export default function PurchaseList() {
                                         e.target.value as StatusFilter
                                     )
                                 }
-                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             >
                                 <option value="all">All</option>
                                 <option value="pending">
@@ -321,7 +321,7 @@ export default function PurchaseList() {
                                 onChange={(e) =>
                                     setSupplierFilter(e.target.value)
                                 }
-                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm cursor-pointer outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             >
                                 <option value="all">All Suppliers</option>
                                 {suppliers.map((s) => (
@@ -344,7 +344,7 @@ export default function PurchaseList() {
                                     onChange={(e) =>
                                         setStartDate(e.target.value)
                                     }
-                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                 />
                                 <span className="text-black/30 text-sm">→</span>
                                 <input
@@ -353,7 +353,7 @@ export default function PurchaseList() {
                                     onChange={(e) =>
                                         setEndDate(e.target.value)
                                     }
-                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="flex-1 border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                 />
                             </div>
                         </div>
@@ -372,7 +372,7 @@ export default function PurchaseList() {
                                         today.toISOString().split("T")[0]
                                     );
                                 }}
-                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl transition"
+                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl transition"
                             >
                                 Last 7 days
                             </button>
@@ -391,7 +391,7 @@ export default function PurchaseList() {
                                         today.toISOString().split("T")[0]
                                     );
                                 }}
-                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl transition"
+                                className="flex-1 px-3 py-2 text-[12px] font-medium bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl transition"
                             >
                                 This month
                             </button>
@@ -425,7 +425,7 @@ export default function PurchaseList() {
                                     onClick={() =>
                                         navigate(`/purchases/${p.id}`)
                                     }
-                                    className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 cursor-pointer hover:border-[#0B6E4F]/40 hover:bg-[#FAFAF8] transition"
+                                    className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 cursor-pointer hover:border-[#A80E33]/40 hover:bg-[#FDF7F5] transition"
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                                         {/* Left — invoice + supplier */}
@@ -465,7 +465,7 @@ export default function PurchaseList() {
                                         </div>
 
                                         {/* Right — amounts */}
-                                        <div className="text-right shrink-0 grid grid-cols-3 gap-4 md:gap-6">
+                                        <div className="text-right shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                                             <div>
                                                 <p className="text-[10px] text-black/40 uppercase tracking-wider font-semibold">
                                                     Total
@@ -482,7 +482,7 @@ export default function PurchaseList() {
                                                 <p className="text-[10px] text-black/40 uppercase tracking-wider font-semibold">
                                                     Paid
                                                 </p>
-                                                <p className="font-mono font-semibold text-[14px] text-emerald-600">
+                                                <p className="font-mono font-semibold text-[14px] text-rose-600">
                                                     Rs{" "}
                                                     {Number(
                                                         p.paidAmount || 0

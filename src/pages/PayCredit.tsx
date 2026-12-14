@@ -66,9 +66,9 @@ export default function PayCredit() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] flex items-center justify-center">
+            <div className="min-h-screen bg-[#F9EFEE] flex items-center justify-center">
                 <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0B6E4F] mx-auto"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#A80E33] mx-auto"></div>
                     <p className="mt-4 text-gray-500">Loading...</p>
                 </div>
             </div>
@@ -77,12 +77,12 @@ export default function PayCredit() {
 
     if (!sale) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] flex items-center justify-center p-6">
+            <div className="min-h-screen bg-[#F9EFEE] flex items-center justify-center p-6">
                 <div className="text-center">
                     <p className="text-black/40 text-sm">Sale not found</p>
                     <button
                         onClick={() => navigate("/sales")}
-                        className="mt-3 text-[#4338CA] text-sm font-medium hover:underline cursor-pointer"
+                        className="mt-3 text-[#7A1436] text-sm font-medium hover:underline cursor-pointer"
                     >
                         Go to Sales
                     </button>
@@ -93,10 +93,10 @@ export default function PayCredit() {
 
     if (sale.balanceAmount <= 0) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] flex items-center justify-center p-6">
+            <div className="min-h-screen bg-[#F9EFEE] flex items-center justify-center p-6">
                 <div className="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-sm border border-black/5">
-                    <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg className="w-8 h-8 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
@@ -106,7 +106,7 @@ export default function PayCredit() {
                     </p>
                     <button
                         onClick={() => navigate(`/sales/${sale.id}`)}
-                        className="px-6 py-2 bg-[#0B6E4F] text-white rounded-xl hover:bg-[#08523b] transition-colors"
+                        className="px-6 py-2 bg-[#A80E33] text-white rounded-xl hover:bg-[#6B0820] transition-colors"
                     >
                         View Invoice
                     </button>
@@ -116,7 +116,7 @@ export default function PayCredit() {
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-md mx-auto">
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-6">
@@ -147,7 +147,7 @@ export default function PayCredit() {
                     </div>
                     <div className="flex justify-between items-center pt-2 mt-2 border-t border-black/5">
                         <span className="text-sm text-gray-500">Paid</span>
-                        <span className="font-mono text-green-600">Rs {sale.paidAmount.toFixed(2)}</span>
+                        <span className="font-mono text-rose-600">Rs {sale.paidAmount.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between items-center pt-2">
                         <span className="text-sm font-semibold">Balance Due</span>
@@ -175,7 +175,7 @@ export default function PayCredit() {
                                     max={sale.balanceAmount}
                                     value={amount || ""}
                                     onChange={(e) => setAmount(Number(e.target.value))}
-                                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-xl text-lg font-mono font-bold outline-none focus:border-[#0B6E4F] focus:ring-2 focus:ring-[#0B6E4F]/20 transition-colors"
+                                    className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-xl text-lg font-mono font-bold outline-none focus:border-[#A80E33] focus:ring-2 focus:ring-[#A80E33]/20 transition-colors"
                                     placeholder="0.00"
                                     required
                                     autoFocus
@@ -186,7 +186,7 @@ export default function PayCredit() {
                                 <button
                                     type="button"
                                     onClick={() => setAmount(sale.balanceAmount)}
-                                    className="text-[#0B6E4F] font-medium hover:underline"
+                                    className="text-[#A80E33] font-medium hover:underline"
                                 >
                                     Pay Full Balance
                                 </button>
@@ -194,7 +194,7 @@ export default function PayCredit() {
                         </div>
 
                         {/* Quick amount buttons */}
-                        <div className="grid grid-cols-4 gap-2 mb-6">
+                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-6">
                             {[0.25, 0.50, 0.75, 1].map((fraction) => {
                                 const quickAmount = Math.round(sale.balanceAmount * fraction * 100) / 100;
                                 return (
@@ -221,7 +221,7 @@ export default function PayCredit() {
                             <button
                                 type="submit"
                                 disabled={submitting || amount <= 0 || amount > sale.balanceAmount}
-                                className="flex-1 py-3 px-4 bg-[#0B6E4F] text-white rounded-xl hover:bg-[#08523b] transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="flex-1 py-3 px-4 bg-[#A80E33] text-white rounded-xl hover:bg-[#6B0820] transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {submitting ? (
                                     <span className="flex items-center justify-center gap-2">
@@ -262,7 +262,7 @@ export default function PayCredit() {
                                             </span>
                                         )}
                                     </span>
-                                    <span className="font-mono font-medium text-[#0B6E4F]">
+                                    <span className="font-mono font-medium text-[#A80E33]">
                                         Rs {(p.amount || 0).toFixed(2)}
                                     </span>
                                 </div>

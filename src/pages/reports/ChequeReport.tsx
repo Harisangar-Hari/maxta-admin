@@ -45,7 +45,7 @@ const CONFIG: Record<
 
 const STATUS_STYLES: Record<string, string> = {
     pending: "bg-amber-50 text-amber-700 border-amber-200",
-    cleared: "bg-green-50 text-green-700 border-green-200",
+    cleared: "bg-rose-50 text-rose-700 border-rose-200",
     bounced: "bg-red-50 text-red-700 border-red-200",
 };
 
@@ -207,27 +207,27 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
     return (
         <div className="space-y-4">
             <div>
-                <h2 className="text-lg font-bold text-[#14181C]">{config.title}</h2>
+                <h2 className="text-lg font-bold text-[#2A0D14]">{config.title}</h2>
                 <p className="text-xs text-black/40 mt-0.5">{config.subtitle}</p>
             </div>
 
             {/* Summary Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Total Cheques</p>
-                    <p className="text-2xl font-bold mt-1">{totals.TotalCheques}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words">{totals.TotalCheques}</p>
                 </div>
-                <div className="bg-[#0B6E4F] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#A80E33] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/60 uppercase">Total Amount</p>
-                    <p className="text-2xl font-bold mt-1 text-white">LKR {totals.TotalAmount.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-white">LKR {totals.TotalAmount.toFixed(2)}</p>
                 </div>
                 <div className="bg-amber-50 rounded-2xl p-4 shadow-sm border border-amber-200">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Pending</p>
-                    <p className="text-2xl font-bold mt-1 text-amber-700">LKR {totals.PendingAmount.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-amber-700">LKR {totals.PendingAmount.toFixed(2)}</p>
                 </div>
                 <div className="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">Bounced</p>
-                    <p className="text-2xl font-bold mt-1 text-red-600">LKR {totals.BouncedAmount.toFixed(2)}</p>
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-red-600">LKR {totals.BouncedAmount.toFixed(2)}</p>
                 </div>
             </div>
 
@@ -240,7 +240,7 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                             type="date"
                             value={filters.startDate}
                             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div>
@@ -249,7 +249,7 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                             type="date"
                             value={filters.endDate}
                             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div>
@@ -257,7 +257,7 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                         <select
                             value={filters.status}
                             onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition bg-white"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition bg-white"
                         >
                             <option value="">All Statuses</option>
                             <option value="pending">Pending</option>
@@ -272,7 +272,7 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                             placeholder="Cheque no or name"
                             value={filters.search}
                             onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
                     <div className="flex items-end gap-2">
@@ -284,7 +284,7 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                         </button>
                         <button
                             onClick={exportToExcel}
-                            className="flex-1 bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center justify-center gap-2"
+                            className="flex-1 bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center justify-center gap-2"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -385,7 +385,7 @@ export default function ChequeReport({ kind }: { kind: ChequeReportKind }) {
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
                     <div className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-black/5">
                         <div className="p-5 space-y-3">
-                            <h3 className="text-base font-bold text-[#14181C]">Remove cheque from report</h3>
+                            <h3 className="text-base font-bold text-[#2A0D14]">Remove cheque from report</h3>
 
                             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 leading-relaxed">
                                 This only hides the cheque from this report. The payment record, the customer/supplier

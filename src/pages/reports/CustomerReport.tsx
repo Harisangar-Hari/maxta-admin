@@ -435,8 +435,8 @@ export default function CustomerReport() {
             : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
 
     const daysColor = (days: number) => {
-        if (days <= 30) return "text-emerald-700 font-medium";
-        if (days <= 60) return "text-lime-700 font-medium";
+        if (days <= 30) return "text-rose-700 font-medium";
+        if (days <= 60) return "text-rose-700 font-medium";
         if (days <= 90) return "text-amber-700 font-medium";
         if (days <= 120) return "text-orange-700 font-semibold";
         if (days <= 150) return "text-red-700 font-semibold";
@@ -459,12 +459,12 @@ export default function CustomerReport() {
     return (
         <div className="space-y-4">
             {/* ============ SUMMARY CARDS ============ */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-white border border-black/5 rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         {tab === "summary" ? "Customers" : "Invoices"}
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono">
                         {tab === "summary"
                             ? filteredCustomers.length
                             : filteredInvoices.length}
@@ -474,7 +474,7 @@ export default function CustomerReport() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Total Outstanding
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-red-600">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-red-600">
                         Rs{" "}
                         {(tab === "summary"
                             ? filteredSummaryTotals.TotalOutstanding
@@ -486,7 +486,7 @@ export default function CustomerReport() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Over 90 Days
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-amber-700">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-amber-700">
                         Rs{" "}
                         {tab === "summary"
                             ? (
@@ -500,11 +500,11 @@ export default function CustomerReport() {
                                 .toLocaleString()}
                     </p>
                 </div>
-                <div className="bg-[#12171A] rounded-2xl p-4 shadow-sm">
+                <div className="bg-[#1A0B11] rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
                         Critical (≥151)
                     </p>
-                    <p className="text-2xl font-bold mt-1 font-mono text-[#F87171]">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words font-mono text-[#FF8E8E]">
                         Rs{" "}
                         {tab === "summary"
                             ? filteredSummaryTotals.days151plus.toLocaleString()
@@ -521,7 +521,7 @@ export default function CustomerReport() {
                 <button
                     onClick={() => setTab("summary")}
                     className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === "summary"
-                        ? "bg-[#14181C] text-white"
+                        ? "bg-[#2A0D14] text-white"
                         : "text-black/50 hover:text-black/70"
                         }`}
                 >
@@ -530,7 +530,7 @@ export default function CustomerReport() {
                 <button
                     onClick={() => setTab("details")}
                     className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === "details"
-                        ? "bg-[#14181C] text-white"
+                        ? "bg-[#2A0D14] text-white"
                         : "text-black/50 hover:text-black/70"
                         }`}
                 >
@@ -550,7 +550,7 @@ export default function CustomerReport() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Customer, phone, invoice #…"
-                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                     </div>
 
@@ -562,7 +562,7 @@ export default function CustomerReport() {
                             <select
                                 value={typeFilter}
                                 onChange={(e) => setTypeFilter(e.target.value)}
-                                className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             >
                                 {CUSTOMER_TYPES.map((t) => (
                                     <option key={t} value={t}>
@@ -582,7 +582,7 @@ export default function CustomerReport() {
                                     onChange={(e) =>
                                         setBucketFilter(e.target.value)
                                     }
-                                    className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                    className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                 >
                                     {BUCKETS.map((b) => (
                                         <option key={b} value={b}>
@@ -597,7 +597,7 @@ export default function CustomerReport() {
                                         setSearch("");
                                         setBucketFilter("ALL");
                                     }}
-                                    className="w-full px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                                    className="w-full px-4 py-2 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[13px] transition"
                                 >
                                     Reset
                                 </button>
@@ -613,14 +613,14 @@ export default function CustomerReport() {
                                 setSearch("");
                                 setTypeFilter("ALL");
                             }}
-                            className="px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                            className="px-4 py-2 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[13px] transition"
                         >
                             Reset
                         </button>
                     )}
                     <button
                         onClick={tab === "summary" ? exportSummary : exportDetails}
-                        className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2"
+                        className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-medium text-[13px] transition shadow-sm flex items-center gap-2"
                     >
                         <svg
                             className="w-4 h-4"
@@ -650,10 +650,10 @@ export default function CustomerReport() {
                                     <th className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-widest text-black/40">
                                         Customer
                                     </th>
-                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-emerald-700">
+                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-rose-700">
                                         0–30
                                     </th>
-                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-lime-700">
+                                    <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-rose-700">
                                         31–60
                                     </th>
                                     <th className="px-3 py-3 text-right font-semibold text-[11px] uppercase tracking-widest text-amber-700">
@@ -692,14 +692,14 @@ export default function CustomerReport() {
                                                     `/credit-customers/${c.CustomerId}`
                                                 )
                                             }
-                                            className={`border-b border-black/5 cursor-pointer hover:bg-[#FAFAF8] transition ${c.days151plus > 0
+                                            className={`border-b border-black/5 cursor-pointer hover:bg-[#FDF7F5] transition ${c.days151plus > 0
                                                 ? "bg-red-50/30"
                                                 : ""
                                                 }`}
                                         >
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-[#F3F6F4] flex items-center justify-center text-[#4338CA] font-semibold text-xs shrink-0">
+                                                    <div className="w-8 h-8 rounded-full bg-[#F7EAEA] flex items-center justify-center text-[#7A1436] font-semibold text-xs shrink-0">
                                                         {c.CustomerName
                                                             .charAt(0)
                                                             .toUpperCase()}
@@ -714,10 +714,10 @@ export default function CustomerReport() {
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className={`px-3 py-3 text-right font-mono ${c.days0to30 > 0 ? "text-emerald-700 font-semibold" : "text-black/20"}`}>
+                                            <td className={`px-3 py-3 text-right font-mono ${c.days0to30 > 0 ? "text-rose-700 font-semibold" : "text-black/20"}`}>
                                                 {fmt(c.days0to30)}
                                             </td>
-                                            <td className={`px-3 py-3 text-right font-mono ${c.days31to60 > 0 ? "text-lime-700 font-semibold" : "text-black/20"}`}>
+                                            <td className={`px-3 py-3 text-right font-mono ${c.days31to60 > 0 ? "text-rose-700 font-semibold" : "text-black/20"}`}>
                                                 {fmt(c.days31to60)}
                                             </td>
                                             <td className={`px-3 py-3 text-right font-mono ${c.days61to90 > 0 ? "text-amber-700 font-semibold" : "text-black/20"}`}>
@@ -745,10 +745,10 @@ export default function CustomerReport() {
                                         <td className="px-4 py-3 font-bold text-[12px] uppercase tracking-wider text-black/60">
                                             Grand Total
                                         </td>
-                                        <td className="px-3 py-3 text-right font-mono font-bold text-emerald-800">
+                                        <td className="px-3 py-3 text-right font-mono font-bold text-rose-800">
                                             {filteredSummaryTotals.days0to30.toLocaleString()}
                                         </td>
-                                        <td className="px-3 py-3 text-right font-mono font-bold text-lime-800">
+                                        <td className="px-3 py-3 text-right font-mono font-bold text-rose-800">
                                             {filteredSummaryTotals.days31to60.toLocaleString()}
                                         </td>
                                         <td className="px-3 py-3 text-right font-mono font-bold text-amber-800">
@@ -821,7 +821,7 @@ export default function CustomerReport() {
                                             onClick={() =>
                                                 navigate(`/sales/${r.SaleId}`)
                                             }
-                                            className="border-b border-black/5 cursor-pointer hover:bg-[#FAFAF8] transition"
+                                            className="border-b border-black/5 cursor-pointer hover:bg-[#FDF7F5] transition"
                                         >
                                             <td className="px-4 py-3">
                                                 <p className="font-medium text-[13px] truncate">
@@ -845,16 +845,16 @@ export default function CustomerReport() {
                                             <td className="px-3 py-3 text-center">
                                                 <span
                                                     className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${r.PaymentMode === "cash"
-                                                        ? "bg-emerald-100 text-emerald-700"
+                                                        ? "bg-rose-100 text-rose-700"
                                                         : r.PaymentMode === "card"
-                                                            ? "bg-blue-100 text-blue-700"
+                                                            ? "bg-purple-100 text-purple-700"
                                                             : "bg-purple-100 text-purple-700"
                                                         }`}
                                                 >
                                                     {r.PaymentMode}
                                                 </span>
                                             </td>
-                                            <td className="px-3 py-3 font-mono text-[12px] text-[#4338CA] font-medium whitespace-nowrap">
+                                            <td className="px-3 py-3 font-mono text-[12px] text-[#7A1436] font-medium whitespace-nowrap">
                                                 {r.InvoiceNumber}
                                             </td>
                                             <td className="px-3 py-3 text-right font-mono text-black/70">

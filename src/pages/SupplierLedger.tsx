@@ -83,7 +83,7 @@ export default function SupplierLedger() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+            <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans">
                 <div className="max-w-3xl mx-auto space-y-3">
                     <div className="h-32 rounded-2xl bg-black/5 animate-pulse" />
                     <div className="h-10 rounded-xl bg-black/5 animate-pulse w-56" />
@@ -96,19 +96,19 @@ export default function SupplierLedger() {
 
     if (!supplier) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans flex items-center justify-center">
+            <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans flex items-center justify-center">
                 <p className="text-black/40 text-sm">Supplier not found</p>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-3xl mx-auto space-y-5">
 
                 {/* HEADER */}
                 <div className="bg-white p-5 rounded-2xl shadow-sm border border-black/5 relative overflow-hidden">
-                    <div className="absolute left-0 top-0 h-full w-1 bg-[#4338CA]" />
+                    <div className="absolute left-0 top-0 h-full w-1 bg-[#7A1436]" />
 
                     <h2 className="text-xl font-bold">{supplier.name}</h2>
                     <p className="text-black/40 font-mono text-[13px] mt-0.5">{supplier.phone}</p>
@@ -128,7 +128,7 @@ export default function SupplierLedger() {
                             <p className="text-[10px] font-semibold tracking-widest text-black/40 uppercase">
                                 Total paid
                             </p>
-                            <p className="font-mono font-semibold text-[16px] mt-0.5 text-[#0B6E4F]">
+                            <p className="font-mono font-semibold text-[16px] mt-0.5 text-[#A80E33]">
                                 {formatMoney(summary?.totalPaid || 0)}
                             </p>
                         </div>
@@ -148,7 +148,7 @@ export default function SupplierLedger() {
                 <div className="flex bg-white rounded-xl p-1 border border-black/5 shadow-sm w-full sm:w-fit">
                     <button
                         onClick={() => setTab("ledger")}
-                        className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "ledger" ? "bg-[#14181C] text-white" : "text-black/50 hover:text-black/70"
+                        className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "ledger" ? "bg-[#2A0D14] text-white" : "text-black/50 hover:text-black/70"
                             }`}
                     >
                         Invoices
@@ -156,7 +156,7 @@ export default function SupplierLedger() {
 
                     <button
                         onClick={() => setTab("payments")}
-                        className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "payments" ? "bg-[#14181C] text-white" : "text-black/50 hover:text-black/70"
+                        className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "payments" ? "bg-[#2A0D14] text-white" : "text-black/50 hover:text-black/70"
                             }`}
                     >
                         Payments
@@ -194,7 +194,7 @@ export default function SupplierLedger() {
                                             Total <span className="font-mono text-black/70">{formatMoney(inv.grandTotal)}</span>
                                         </p>
                                         <p className="text-[12px] text-black/40">
-                                            Paid <span className="font-mono text-[#0B6E4F]">{formatMoney(inv.paidAmount)}</span>
+                                            Paid <span className="font-mono text-[#A80E33]">{formatMoney(inv.paidAmount)}</span>
                                         </p>
                                         <p className="font-mono font-bold text-[14px] text-red-600 mt-0.5">
                                             {formatMoney(inv.balanceAmount)}
@@ -247,7 +247,7 @@ export default function SupplierLedger() {
                                                     </span>
                                                 </p>
                                                 <span className={`inline-block mt-1 text-[10px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full ${p.status === "Cleared"
-                                                    ? "bg-[#0B6E4F]/10 text-[#0B6E4F]"
+                                                    ? "bg-[#A80E33]/10 text-[#A80E33]"
                                                     : "bg-amber-50 text-amber-600"
                                                     }`}>
                                                     {p.status || "Pending"}
@@ -257,7 +257,7 @@ export default function SupplierLedger() {
                                     </div>
 
                                     <div className="text-right shrink-0">
-                                        <p className="font-mono font-bold text-[15px] text-[#0B6E4F]">
+                                        <p className="font-mono font-bold text-[15px] text-[#A80E33]">
                                             {formatMoney(p.amount)}
                                         </p>
                                         <p className="text-[11px] text-black/40 mt-0.5">
@@ -265,7 +265,7 @@ export default function SupplierLedger() {
                                         </p>
 
                                         {p.clearedAt && (
-                                            <p className="text-[11px] text-[#4338CA] mt-1">
+                                            <p className="text-[11px] text-[#7A1436] mt-1">
                                                 Cleared:{" "}
                                                 {new Date(
                                                     p.clearedAt

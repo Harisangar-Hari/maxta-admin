@@ -318,13 +318,13 @@ export function buildA4ReceiptHtml(data: ReceiptData): string {
     }
 
     .payment-mode .value.cash {
-      color: #0B6E4F;
+      color: #A80E33;
     }
     .payment-mode .value.card {
-      color: #2563EB;
+      color: #8A2B4A;
     }
     .payment-mode .value.credit {
-      color: #7C3AED;
+      color: #6B1A3A;
     }
 
     /* TABLE */
@@ -439,7 +439,7 @@ export function buildA4ReceiptHtml(data: ReceiptData): string {
     /* OUTSTANDING */
     .outstanding-box {
       background: #fef3f2;
-      border: 1px solid #dc2626;
+      border: 1px solid #D31B3C;
       padding: 2px 6px;
       margin: 2px 0;
       display: flex;
@@ -479,8 +479,8 @@ export function buildA4ReceiptHtml(data: ReceiptData): string {
     .bulk-discount-info {
       margin: 2px 0;
       padding: 2px 6px;
-      background: #f0f7ff;
-      border: 1px solid #d4e0ef;
+      background: #FBF0F2;
+      border: 1px solid #E7CBD0;
       font-size: 7.5pt;
       flex-shrink: 0;
       display: flex;

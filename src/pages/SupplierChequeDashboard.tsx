@@ -222,7 +222,7 @@ export default function SupplierChequeDashboard() {
                     <div className="flex items-start gap-3">
                         <div
                             className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0 ${isCleared
-                                ? "bg-[#0B6E4F]"
+                                ? "bg-[#A80E33]"
                                 : "bg-amber-500"
                                 }`}
                         >
@@ -301,7 +301,7 @@ export default function SupplierChequeDashboard() {
                                             group.chequeNumber ||
                                             bounceCheque === group.chequeNumber
                                         }
-                                        className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
+                                        className="px-3 py-1.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
                                     >
                                         {actionCheque === group.chequeNumber
                                             ? "Clearing…"
@@ -329,7 +329,7 @@ export default function SupplierChequeDashboard() {
                         )}
 
                         {isCleared && (
-                            <span className="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full bg-emerald-50 text-[#0B6E4F]">
+                            <span className="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full bg-rose-50 text-[#A80E33]">
                                 Cleared
                             </span>
                         )}
@@ -385,7 +385,7 @@ export default function SupplierChequeDashboard() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-6 space-y-3">
+            <div className="min-h-screen bg-[#F9EFEE] p-6 space-y-3">
                 {[...Array(4)].map((_, i) => (
                     <div
                         key={i}
@@ -398,17 +398,17 @@ export default function SupplierChequeDashboard() {
 
     if (!data || !grouped) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] flex items-center justify-center">
+            <div className="min-h-screen bg-[#F9EFEE] flex items-center justify-center">
                 <p className="text-black/40">No data</p>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-6xl mx-auto space-y-5">
                 {/* Summary cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
                     <Card
                         title="Total"
                         value={data.summary.total}
@@ -426,7 +426,7 @@ export default function SupplierChequeDashboard() {
                     <Card
                         title="Cleared"
                         value={data.summary.cleared}
-                        accent="bg-green-600"
+                        accent="bg-rose-600"
                     />
                 </div>
 

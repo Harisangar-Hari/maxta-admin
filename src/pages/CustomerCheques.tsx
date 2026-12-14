@@ -134,7 +134,7 @@ export default function CustomerCheques() {
         <div className="space-y-5">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-bold text-[#14181C]">
+                <h1 className="text-2xl font-bold text-[#2A0D14]">
                     Customer Cheques
                 </h1>
                 <p className="text-[13px] text-black/40 mt-0.5">
@@ -143,12 +143,12 @@ export default function CustomerCheques() {
             </div>
 
             {/* Summary cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Pending Value
                     </p>
-                    <p className="text-2xl font-bold mt-1 text-amber-700 font-mono">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-amber-700 font-mono">
                         Rs {totals.pendingTotal.toLocaleString()}
                     </p>
                 </div>
@@ -156,15 +156,15 @@ export default function CustomerCheques() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Pending Cheques
                     </p>
-                    <p className="text-2xl font-bold mt-1">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words">
                         {totals.pendingCount}
                     </p>
                 </div>
-                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
+                <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 shadow-sm">
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Cleared
                     </p>
-                    <p className="text-2xl font-bold mt-1 text-[#0B6E4F]">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-[#A80E33]">
                         {totals.clearedCount}
                     </p>
                 </div>
@@ -172,7 +172,7 @@ export default function CustomerCheques() {
                     <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                         Bounced
                     </p>
-                    <p className="text-2xl font-bold mt-1 text-red-600">
+                    <p className="text-lg sm:text-2xl font-bold mt-1 leading-tight break-words text-red-600">
                         {totals.bouncedCount}
                     </p>
                 </div>
@@ -185,7 +185,7 @@ export default function CustomerCheques() {
                         key={t}
                         onClick={() => setTab(t)}
                         className={`px-4 py-2 rounded-lg text-sm font-medium capitalize cursor-pointer transition ${tab === t
-                                ? "bg-[#14181C] text-white"
+                                ? "bg-[#2A0D14] text-white"
                                 : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -221,7 +221,7 @@ export default function CustomerCheques() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search cheque #, customer, or invoice…"
-                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition shadow-sm"
+                    className="w-full border border-black/10 bg-white rounded-xl p-3 pl-11 text-[14px] outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition shadow-sm"
                 />
             </div>
 
@@ -246,7 +246,7 @@ export default function CustomerCheques() {
                                         className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0 ${group.status === "pending"
                                                 ? "bg-amber-500"
                                                 : group.status === "cleared"
-                                                    ? "bg-[#0B6E4F]"
+                                                    ? "bg-[#A80E33]"
                                                     : "bg-red-600"
                                             }`}
                                     >
@@ -316,7 +316,7 @@ export default function CustomerCheques() {
                                                         actionRef ===
                                                         group.reference
                                                     }
-                                                    className="px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
+                                                    className="px-3 py-1.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-lg text-[12px] font-medium cursor-pointer transition disabled:opacity-50"
                                                 >
                                                     {actionRef ===
                                                     group.reference

@@ -83,7 +83,7 @@ export default function Categories() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
 
         <div>
-          <h1 className="text-2xl font-bold text-[#14181C]">
+          <h1 className="text-2xl font-bold text-[#2A0D14]">
             Categories
           </h1>
           <p className="text-[13px] text-black/40 mt-0.5">
@@ -93,7 +93,7 @@ export default function Categories() {
 
         <button
           onClick={openCreate}
-          className="bg-[#0B6E4F] hover:bg-[#0A5F44] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
+          className="bg-[#A80E33] hover:bg-[#8A0B2A] text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 justify-center"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
             <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -115,12 +115,12 @@ export default function Categories() {
         {categories.map((c) => (
           <div
             key={c.id}
-            className="flex items-center justify-between px-4 py-3.5 border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+            className="flex items-center justify-between px-4 py-3.5 border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
           >
 
             <div className="flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0B6E4F]" />
-              <span className="font-medium text-[14px] text-[#14181C]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A80E33]" />
+              <span className="font-medium text-[14px] text-[#2A0D14]">
                 {c.name}
               </span>
             </div>
@@ -129,7 +129,7 @@ export default function Categories() {
 
               <button
                 onClick={() => openEdit(c)}
-                className="px-3 py-1.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-lg font-medium text-[13px] cursor-pointer transition"
+                className="px-3 py-1.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-lg font-medium text-[13px] cursor-pointer transition"
               >
                 Edit
               </button>
@@ -154,7 +154,7 @@ export default function Categories() {
 
           <div className="bg-white rounded-2xl w-full max-w-md p-6 space-y-4 shadow-xl">
 
-            <h2 className="text-lg font-semibold text-[#14181C]">
+            <h2 className="text-lg font-semibold text-[#2A0D14]">
               {editId ? "Edit category" : "Add category"}
             </h2>
 
@@ -166,7 +166,7 @@ export default function Categories() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Beverages"
-                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                className="w-full border border-black/10 bg-[#FDF7F5] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
               />
             </div>
 
@@ -174,14 +174,14 @@ export default function Categories() {
 
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition"
+                className="px-4 py-2.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition"
               >
                 Cancel
               </button>
 
               <button
                 onClick={handleSubmit}
-                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm"
+                className="px-4 py-2.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-xl font-medium text-[14px] cursor-pointer transition shadow-sm"
               >
                 Save
               </button>

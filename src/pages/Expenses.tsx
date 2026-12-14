@@ -49,7 +49,7 @@ export default function Expenses() {
     const total = expenses.reduce((sum, e) => sum + e.amount, 0);
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
 
                 {/* LEFT: FORM */}
@@ -68,7 +68,7 @@ export default function Expenses() {
                             placeholder="e.g. Fuel for delivery van"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
+                            className="w-full mt-1.5 border border-black/10 bg-[#FDF7F5] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
                         />
                     </div>
 
@@ -81,7 +81,7 @@ export default function Expenses() {
                             type="number"
                             value={amount}
                             onChange={(e) => setAmount(Number(e.target.value))}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text font-mono text-[15px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
+                            className="w-full mt-1.5 border border-black/10 bg-[#FDF7F5] p-3 rounded-xl cursor-text font-mono text-[15px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
                         />
                     </div>
 
@@ -93,7 +93,7 @@ export default function Expenses() {
                             placeholder="Fuel, Salary, Rent…"
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
+                            className="w-full mt-1.5 border border-black/10 bg-[#FDF7F5] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition"
                         />
                     </div>
 
@@ -106,7 +106,7 @@ export default function Expenses() {
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
                             rows={3}
-                            className="w-full mt-1.5 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition resize-none"
+                            className="w-full mt-1.5 border border-black/10 bg-[#FDF7F5] p-3 rounded-xl cursor-text text-[14px] outline-none focus:ring-2 focus:ring-red-500/25 focus:border-red-400 transition resize-none"
                         />
                     </div>
 
@@ -160,11 +160,11 @@ export default function Expenses() {
                     )}
 
                     {/* TOTAL */}
-                    <div className="mt-4 bg-[#12171A] rounded-2xl p-4 flex items-center justify-between">
+                    <div className="mt-4 bg-[#1A0B11] rounded-2xl p-4 flex items-center justify-between">
                         <p className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
                             Total expenses
                         </p>
-                        <p className="font-mono text-2xl font-semibold tabular-nums text-[#F87171] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]">
+                        <p className="font-mono text-2xl font-semibold tabular-nums text-[#FF8E8E] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]">
                             Rs {total}
                         </p>
                     </div>

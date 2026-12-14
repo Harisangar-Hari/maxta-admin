@@ -330,7 +330,7 @@ export default function QuotationFormModal({
     return (
         <Backdrop onClose={onClose}>
             <div className="p-5 border-b border-black/5 flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-[#14181C]">
+                <h2 className="text-lg font-semibold text-[#2A0D14]">
                     {quotationId ? "Edit Quotation" : "New Quotation"}
                 </h2>
                 <button
@@ -352,7 +352,7 @@ export default function QuotationFormModal({
                         value={customerSearch}
                         onChange={(e) => setCustomerSearch(e.target.value)}
                         placeholder="Search existing customer…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                     />
 
                     {customerSearch && (
@@ -373,7 +373,7 @@ export default function QuotationFormModal({
                                         }}
                                         className={`w-full text-left px-3 py-2 border-b border-black/5 last:border-0 hover:bg-gray-50 text-sm ${
                                             selectedCustomerId === c.id
-                                                ? "bg-blue-50"
+                                                ? "bg-purple-50"
                                                 : ""
                                         }`}
                                     >
@@ -390,8 +390,8 @@ export default function QuotationFormModal({
                     )}
 
                     {selectedCustomerId ? (
-                        <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-                            <span className="text-sm text-emerald-900">
+                        <div className="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-xl p-2.5">
+                            <span className="text-sm text-rose-900">
                                 Selected:{" "}
                                 <strong>
                                     {
@@ -403,24 +403,24 @@ export default function QuotationFormModal({
                             </span>
                             <button
                                 onClick={() => setSelectedCustomerId("")}
-                                className="text-[11px] text-emerald-700 hover:underline"
+                                className="text-[11px] text-rose-700 hover:underline"
                             >
                                 Change
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input
                                 value={freeName}
                                 onChange={(e) => setFreeName(e.target.value)}
                                 placeholder="Name (optional)"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                             <input
                                 value={freePhone}
                                 onChange={(e) => setFreePhone(e.target.value)}
                                 placeholder="Phone"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                         </div>
                     )}
@@ -435,7 +435,7 @@ export default function QuotationFormModal({
                         value={productSearch}
                         onChange={(e) => setProductSearch(e.target.value)}
                         placeholder="Search product name or barcode…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                     />
 
                     {productSearch && filteredProducts.length > 0 && (
@@ -462,7 +462,7 @@ export default function QuotationFormModal({
                                                 Stock: {stock}
                                             </p>
                                         </div>
-                                        <span className="font-mono text-[#0B6E4F] shrink-0 ml-2">
+                                        <span className="font-mono text-[#A80E33] shrink-0 ml-2">
                                             Rs {p.price}
                                         </span>
                                     </button>
@@ -473,8 +473,8 @@ export default function QuotationFormModal({
                 </div>
 
                 {/* ================= LINE ITEMS ================= */}
-                <div className="border border-black/10 rounded-xl overflow-hidden">
-                    <table className="w-full text-[13px]">
+                <div className="border border-black/10 rounded-xl overflow-hidden overflow-x-auto">
+                    <table className="w-full text-[13px] min-w-[620px]">
                         <thead className="bg-gray-50 border-b border-black/5">
                             <tr>
                                 <th className="px-3 py-2 text-left font-semibold text-[10px] uppercase tracking-widest text-black/40">
@@ -609,7 +609,7 @@ export default function QuotationFormModal({
                 </div>
 
                 {/* ================= TOTALS ================= */}
-                <div className="bg-[#12171A] rounded-2xl p-4 text-white space-y-1.5">
+                <div className="bg-[#1A0B11] rounded-2xl p-4 text-white space-y-1.5">
                     <div className="flex justify-between text-sm">
                         <span className="text-white/50">Sub Total</span>
                         <span className="font-mono">
@@ -677,7 +677,7 @@ export default function QuotationFormModal({
                         <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
                             Total
                         </span>
-                        <span className="font-mono text-2xl font-bold text-[#4ADE9A]">
+                        <span className="font-mono text-2xl font-bold text-[#E9C46A]">
                             Rs {totalAmount.toLocaleString()}
                         </span>
                     </div>
@@ -693,7 +693,7 @@ export default function QuotationFormModal({
                         onChange={(e) => setNotes(e.target.value)}
                         rows={2}
                         placeholder="Special instructions, delivery notes…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition resize-none"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition resize-none"
                     />
                 </div>
             </div>
@@ -702,14 +702,14 @@ export default function QuotationFormModal({
                 <button
                     onClick={onClose}
                     disabled={saving}
-                    className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
+                    className="px-4 py-2.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleSave}
                     disabled={saving || items.length === 0}
-                    className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {saving
                         ? "Saving…"

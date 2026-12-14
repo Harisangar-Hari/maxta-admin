@@ -1,7 +1,7 @@
 // src/utils/printReceipt.ts
 // Works reliably on Chrome/Windows with Xprinter 72mm thermal printer
 
-import logoSrc from "../assets/logo.jpeg";
+import logoSrc from "../assets/logo.png";
 
 export interface PrintItem {
   name: string;

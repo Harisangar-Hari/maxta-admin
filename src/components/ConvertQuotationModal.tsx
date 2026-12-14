@@ -262,7 +262,7 @@ export default function ConvertQuotationModal({
         <Backdrop onClose={onClose}>
             <div className="p-5 border-b border-black/5 flex items-center justify-between">
                 <div>
-                    <h2 className="text-lg font-semibold text-[#14181C]">
+                    <h2 className="text-lg font-semibold text-[#2A0D14]">
                         Convert to Sale
                     </h2>
                     <p className="text-[12px] text-black/40 mt-0.5 font-mono">
@@ -289,8 +289,8 @@ export default function ConvertQuotationModal({
                     <p className="text-[11px] font-semibold tracking-widest text-black/50 uppercase mb-2">
                         Items
                     </p>
-                    <div className="border border-black/10 rounded-xl overflow-hidden">
-                        <table className="w-full text-[13px]">
+                    <div className="border border-black/10 rounded-xl overflow-hidden overflow-x-auto">
+                        <table className="w-full text-[13px] min-w-[520px]">
                             <thead className="bg-gray-50 border-b border-black/5">
                                 <tr>
                                     <th className="px-3 py-2 text-left font-semibold text-[10px] uppercase tracking-widest text-black/40">
@@ -349,7 +349,7 @@ export default function ConvertQuotationModal({
                                                     className={`px-2 py-2 text-center font-mono font-semibold ${
                                                         isShort
                                                             ? "text-red-600"
-                                                            : "text-emerald-600"
+                                                            : "text-rose-600"
                                                     }`}
                                                 >
                                                     {l.currentStock}
@@ -433,7 +433,7 @@ export default function ConvertQuotationModal({
                         value={customerSearch}
                         onChange={(e) => setCustomerSearch(e.target.value)}
                         placeholder="Search existing customer…"
-                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                        className="w-full border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                     />
 
                     {customerSearch && (
@@ -454,7 +454,7 @@ export default function ConvertQuotationModal({
                                         }}
                                         className={`w-full text-left px-3 py-2 border-b border-black/5 last:border-0 hover:bg-gray-50 text-sm ${
                                             selectedCustomerId === c.id
-                                                ? "bg-blue-50"
+                                                ? "bg-purple-50"
                                                 : ""
                                         }`}
                                     >
@@ -471,8 +471,8 @@ export default function ConvertQuotationModal({
                     )}
 
                     {selectedCustomerId ? (
-                        <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-                            <span className="text-sm text-emerald-900">
+                        <div className="flex items-center justify-between bg-rose-50 border border-rose-200 rounded-xl p-2.5">
+                            <span className="text-sm text-rose-900">
                                 Selected:{" "}
                                 <strong>
                                     {
@@ -484,24 +484,24 @@ export default function ConvertQuotationModal({
                             </span>
                             <button
                                 onClick={() => setSelectedCustomerId("")}
-                                className="text-[11px] text-emerald-700 hover:underline"
+                                className="text-[11px] text-rose-700 hover:underline"
                             >
                                 Change
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input
                                 value={freeName}
                                 onChange={(e) => setFreeName(e.target.value)}
                                 placeholder="Name (optional for cash)"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                             <input
                                 value={freePhone}
                                 onChange={(e) => setFreePhone(e.target.value)}
                                 placeholder="Phone"
-                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="border border-black/10 bg-white rounded-xl px-3 py-2 text-sm font-mono outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                         </div>
                     )}
@@ -527,7 +527,7 @@ export default function ConvertQuotationModal({
                                     paymentMode === key
                                         ? key === "credit"
                                             ? "bg-purple-600 text-white"
-                                            : "bg-[#0B6E4F] text-white"
+                                            : "bg-[#A80E33] text-white"
                                         : "text-gray-600 hover:bg-gray-100"
                                 }`}
                             >
@@ -549,13 +549,13 @@ export default function ConvertQuotationModal({
                                 setPaidAmount(Number(e.target.value))
                             }
                             placeholder="0.00"
-                            className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 font-mono text-lg font-bold outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full border border-black/10 bg-white rounded-xl px-3 py-2.5 font-mono text-lg font-bold outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                         />
                         <div className="flex justify-between items-center mt-1">
                             <button
                                 type="button"
                                 onClick={() => setPaidAmount(totalAmount)}
-                                className="text-[11px] text-[#0B6E4F] font-medium hover:underline"
+                                className="text-[11px] text-[#A80E33] font-medium hover:underline"
                             >
                                 Pay full amount
                             </button>
@@ -580,7 +580,7 @@ export default function ConvertQuotationModal({
                 </div>
 
                 {/* Total summary */}
-                <div className="bg-[#12171A] rounded-2xl p-4 space-y-2 text-white">
+                <div className="bg-[#1A0B11] rounded-2xl p-4 space-y-2 text-white">
                     <div className="flex justify-between text-sm">
                         <span className="text-white/50">Sub Total</span>
                         <span className="font-mono">
@@ -604,7 +604,7 @@ export default function ConvertQuotationModal({
                         <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
                             Total
                         </span>
-                        <span className="font-mono text-3xl font-bold text-[#4ADE9A]">
+                        <span className="font-mono text-3xl font-bold text-[#E9C46A]">
                             Rs {totalAmount.toLocaleString()}
                         </span>
                     </div>
@@ -615,14 +615,14 @@ export default function ConvertQuotationModal({
                 <button
                     onClick={onClose}
                     disabled={submitting}
-                    className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
+                    className="px-4 py-2.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[14px] transition disabled:opacity-50"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleSubmit}
                     disabled={submitting || !allLinesOk || activeLines.length === 0}
-                    className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-xl font-medium text-[14px] transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {submitting ? "Converting…" : "Convert to Sale"}
                 </button>

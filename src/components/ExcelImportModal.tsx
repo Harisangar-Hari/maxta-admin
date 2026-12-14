@@ -142,7 +142,7 @@ export default function ExcelImportModal({
                 {/* Header */}
                 <div className="p-6 border-b border-black/5 flex items-center justify-between">
                     <div>
-                        <h2 className="text-lg font-semibold text-[#14181C]">Import Products from Excel</h2>
+                        <h2 className="text-lg font-semibold text-[#2A0D14]">Import Products from Excel</h2>
                         <p className="text-sm text-black/40 mt-0.5">
                             Upload an Excel file with product data
                         </p>
@@ -159,7 +159,7 @@ export default function ExcelImportModal({
                 <div className="overflow-y-auto flex-1 p-6">
                     {step === "upload" && (
                         <div className="space-y-4">
-                            <div className="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-[#0B6E4F] transition">
+                            <div className="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-[#A80E33] transition">
                                 <div className="text-4xl mb-3">📊</div>
                                 <p className="text-sm font-medium text-gray-600">
                                     Drop your Excel file here or click to browse
@@ -171,11 +171,11 @@ export default function ExcelImportModal({
                                     type="file"
                                     accept=".xlsx,.xls"
                                     onChange={handleFileUpload}
-                                    className="mt-4 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#0B6E4F] file:text-white hover:file:bg-[#0A5F44] cursor-pointer"
+                                    className="mt-4 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#A80E33] file:text-white hover:file:bg-[#8A0B2A] cursor-pointer"
                                 />
                             </div>
 
-                            <div className="bg-blue-50 rounded-xl p-4 text-sm text-blue-700">
+                            <div className="bg-purple-50 rounded-xl p-4 text-sm text-purple-700">
                                 <p className="font-semibold">Required Excel Columns:</p>
                                 <ul className="list-disc list-inside mt-1 space-y-0.5 text-xs">
                                     <li><strong>item_code</strong> - Product code/SKU</li>
@@ -199,7 +199,7 @@ export default function ExcelImportModal({
                                 </p>
                                 <button
                                     onClick={() => setStep("upload")}
-                                    className="text-sm text-blue-600 hover:text-blue-700"
+                                    className="text-sm text-purple-600 hover:text-purple-700"
                                 >
                                     ← Choose different file
                                 </button>
@@ -226,7 +226,7 @@ export default function ExcelImportModal({
                                                 <td className="p-3 text-gray-400">{index + 1}</td>
                                                 <td className="p-3 font-mono text-xs">{item.item_code}</td>
                                                 <td className="p-3 font-mono text-xs">
-                                                    <span className={item.barcode ? "text-green-600" : "text-yellow-600"}>
+                                                    <span className={item.barcode ? "text-rose-600" : "text-yellow-600"}>
                                                         {item.barcode || "Auto-generated"}
                                                     </span>
                                                 </td>
@@ -258,7 +258,7 @@ export default function ExcelImportModal({
 
                     {step === "importing" && (
                         <div className="text-center py-12">
-                            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#0B6E4F] border-t-transparent"></div>
+                            <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#A80E33] border-t-transparent"></div>
                             <p className="mt-4 text-gray-600">Importing products... Please wait.</p>
                         </div>
                     )}
@@ -269,7 +269,7 @@ export default function ExcelImportModal({
                     <div className="p-6 border-t border-black/5 flex justify-end gap-2">
                         <button
                             onClick={handleClose}
-                            className="px-4 py-2.5 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition"
+                            className="px-4 py-2.5 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[14px] cursor-pointer transition"
                         >
                             Cancel
                         </button>
@@ -277,7 +277,7 @@ export default function ExcelImportModal({
                             <button
                                 onClick={handleImport}
                                 disabled={isLoading || previewData.length === 0}
-                                className="px-4 py-2.5 bg-[#0B6E4F] hover:bg-[#0A5F44] text-white rounded-xl font-medium text-[14px] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="px-4 py-2.5 bg-[#A80E33] hover:bg-[#8A0B2A] text-white rounded-xl font-medium text-[14px] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 Import {previewData.length} Products
                             </button>

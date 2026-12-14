@@ -17,7 +17,7 @@ import {
   ScrollText
 } from "lucide-react";
 
-import logo from "../assets/logo.jpeg";
+import logo from "../assets/logo.png";
 import { usePermissions } from "../hooks/usePermissions";
 import { api } from "../api/axios";
 
@@ -37,7 +37,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
     `group relative flex items-center gap-3 px-4 py-3 rounded-xl
          transition-all duration-300 ease-out transform
          ${isActive
-      ? "bg-[#0B6E4F] text-white shadow-sm"
+      ? "bg-[#A80E33] text-white shadow-sm"
       : "text-white/40 hover:text-white/90 hover:bg-white/5 hover:translate-x-1"
     }`;
 
@@ -156,7 +156,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
   const visibleItems = navItems.filter((item) => can(item.permission));
 
   return (
-    <div className="flex flex-col h-full justify-between bg-[#12171A] text-white overflow-scroll scrollbar-none">
+    <div className="flex flex-col h-full justify-between bg-[#1A0B11] text-white overflow-scroll scrollbar-none">
       {/* TOP SECTION */}
       <div>
         {/* BRAND */}
@@ -205,7 +205,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
         <div className="px-2 pb-4 space-y-2 mt-5">
           {user && (
             <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-white/[0.03] border border-white/5">
-              <div className="w-9 h-9 rounded-full bg-[#0B6E4F] flex items-center justify-center text-white font-semibold text-sm shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#A80E33] flex items-center justify-center text-white font-semibold text-sm shrink-0">
                 {(user.fullName || user.username || "?")
                   .charAt(0)
                   .toUpperCase()}
@@ -215,7 +215,7 @@ export default function Sidebar({ close }: { close?: () => void }) {
                 <p className="text-[13px] font-medium text-white truncate">
                   {user.fullName || user.username}
                 </p>
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#4ADE9A]">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#E9C46A]">
                   {user.role}
                 </p>
               </div>

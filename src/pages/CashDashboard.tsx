@@ -193,7 +193,7 @@ export default function CashDashboard() {
     });
 
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-6xl mx-auto space-y-5">
                 {/* HEADER */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -201,7 +201,7 @@ export default function CashDashboard() {
                     <div className="flex items-center gap-2">
                         <button
                             onClick={() => setShowModal(true)}
-                            className="bg-[#0B6E4F] text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm hover:opacity-90 transition"
+                            className="bg-[#A80E33] text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm hover:opacity-90 transition"
                         >
                             + Manual Entry
                         </button>
@@ -221,7 +221,7 @@ export default function CashDashboard() {
                     <button
                         onClick={() => setTab("daily")}
                         className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === "daily"
-                                ? "bg-[#14181C] text-white"
+                                ? "bg-[#2A0D14] text-white"
                                 : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -230,7 +230,7 @@ export default function CashDashboard() {
                     <button
                         onClick={() => setTab("manual")}
                         className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition ${tab === "manual"
-                                ? "bg-[#14181C] text-white"
+                                ? "bg-[#2A0D14] text-white"
                                 : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -242,13 +242,13 @@ export default function CashDashboard() {
                 {tab === "daily" && (
                     <>
                         {/* Summary cards */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                             <div className="p-4 bg-white rounded-2xl shadow-sm border border-black/5 relative overflow-hidden">
-                                <div className="absolute left-0 top-0 h-full w-1 bg-[#0B6E4F]" />
+                                <div className="absolute left-0 top-0 h-full w-1 bg-[#A80E33]" />
                                 <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                                     Cash Ledger In
                                 </p>
-                                <p className="text-2xl font-mono font-bold mt-1 text-[#0B6E4F]">
+                                <p className="text-2xl font-mono font-bold mt-1 text-[#A80E33]">
                                     Rs {totalIn}
                                 </p>
                             </div>
@@ -264,21 +264,21 @@ export default function CashDashboard() {
                             </div>
 
                             <div className="p-4 bg-white rounded-2xl shadow-sm border border-black/5 relative overflow-hidden">
-                                <div className="absolute left-0 top-0 h-full w-1 bg-emerald-500" />
+                                <div className="absolute left-0 top-0 h-full w-1 bg-rose-500" />
                                 <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                                     POS Cash Sales
                                 </p>
-                                <p className="text-2xl font-mono font-bold mt-1 text-emerald-600">
+                                <p className="text-2xl font-mono font-bold mt-1 text-rose-600">
                                     Rs {cashSales}
                                 </p>
                             </div>
 
                             <div className="p-4 bg-white rounded-2xl shadow-sm border border-black/5 relative overflow-hidden">
-                                <div className="absolute left-0 top-0 h-full w-1 bg-blue-500" />
+                                <div className="absolute left-0 top-0 h-full w-1 bg-purple-500" />
                                 <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                                     Card Sales
                                 </p>
-                                <p className="text-2xl font-mono font-bold mt-1 text-blue-600">
+                                <p className="text-2xl font-mono font-bold mt-1 text-purple-600">
                                     Rs {cardSales}
                                 </p>
                             </div>
@@ -293,11 +293,11 @@ export default function CashDashboard() {
                                 </p>
                             </div>
 
-                            <div className="p-4 bg-[#12171A] rounded-2xl shadow-sm">
+                            <div className="p-4 bg-[#1A0B11] rounded-2xl shadow-sm">
                                 <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
                                     Grand Total
                                 </p>
-                                <p className="text-2xl font-mono font-bold mt-1 text-[#4ADE9A]">
+                                <p className="text-2xl font-mono font-bold mt-1 text-[#E9C46A]">
                                     Rs {grandTotal}
                                 </p>
                             </div>
@@ -348,12 +348,12 @@ export default function CashDashboard() {
                                         entries.map((item, index) => (
                                             <tr
                                                 key={item.id ?? index}
-                                                className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                                className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                                             >
                                                 <td className="p-4">
                                                     <span
                                                         className={`text-[10px] font-semibold tracking-wide uppercase px-2 py-1 rounded-full ${item.type === "IN"
-                                                                ? "bg-[#0B6E4F]/10 text-[#0B6E4F]"
+                                                                ? "bg-[#A80E33]/10 text-[#A80E33]"
                                                                 : "bg-red-50 text-red-600"
                                                             }`}
                                                     >
@@ -362,7 +362,7 @@ export default function CashDashboard() {
                                                 </td>
                                                 <td
                                                     className={`font-mono font-semibold ${item.type === "IN"
-                                                            ? "text-[#0B6E4F]"
+                                                            ? "text-[#A80E33]"
                                                             : "text-red-600"
                                                         }`}
                                                 >
@@ -398,11 +398,11 @@ export default function CashDashboard() {
                         {/* Summary cards */}
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div className="p-4 bg-white rounded-2xl shadow-sm border border-black/5 relative overflow-hidden">
-                                <div className="absolute left-0 top-0 h-full w-1 bg-[#0B6E4F]" />
+                                <div className="absolute left-0 top-0 h-full w-1 bg-[#A80E33]" />
                                 <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                                     Total In
                                 </p>
-                                <p className="text-2xl font-mono font-bold mt-1 text-[#0B6E4F]">
+                                <p className="text-2xl font-mono font-bold mt-1 text-[#A80E33]">
                                     Rs{" "}
                                     {(
                                         manualTotals?.allTimeIn ?? 0
@@ -429,14 +429,14 @@ export default function CashDashboard() {
                                 </p>
                             </div>
 
-                            <div className="p-4 bg-[#12171A] rounded-2xl shadow-sm">
+                            <div className="p-4 bg-[#1A0B11] rounded-2xl shadow-sm">
                                 <p className="text-[11px] font-semibold tracking-widest text-white/40 uppercase">
                                     Current Balance
                                 </p>
                                 <p
                                     className={`text-2xl font-mono font-bold mt-1 ${(manualTotals?.allTimeBalance ?? 0) >= 0
-                                            ? "text-[#4ADE9A]"
-                                            : "text-[#F87171]"
+                                            ? "text-[#E9C46A]"
+                                            : "text-[#FF8E8E]"
                                         }`}
                                 >
                                     Rs{" "}
@@ -464,7 +464,7 @@ export default function CashDashboard() {
                                             setMSearch(e.target.value)
                                         }
                                         placeholder="Description or category…"
-                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     />
                                 </div>
 
@@ -482,7 +482,7 @@ export default function CashDashboard() {
                                                 | "OUT"
                                             )
                                         }
-                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     >
                                         <option value="ALL">All</option>
                                         <option value="IN">Cash In</option>
@@ -499,7 +499,7 @@ export default function CashDashboard() {
                                         onChange={(e) =>
                                             setMCategory(e.target.value)
                                         }
-                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     >
                                         <option value="ALL">
                                             All Categories
@@ -530,7 +530,7 @@ export default function CashDashboard() {
                                         onChange={(e) =>
                                             setMStart(e.target.value)
                                         }
-                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     />
                                 </div>
 
@@ -544,7 +544,7 @@ export default function CashDashboard() {
                                         onChange={(e) =>
                                             setMEnd(e.target.value)
                                         }
-                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                        className="w-full border border-black/10 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                                     />
                                 </div>
                             </div>
@@ -558,7 +558,7 @@ export default function CashDashboard() {
                                         setMEnd("");
                                         setMSearch("");
                                     }}
-                                    className="px-4 py-2 bg-[#F3F6F4] hover:bg-[#E7ECE9] text-black/70 rounded-xl font-medium text-[13px] transition"
+                                    className="px-4 py-2 bg-[#F7EAEA] hover:bg-[#EFD9DC] text-black/70 rounded-xl font-medium text-[13px] transition"
                                 >
                                     Reset Filters
                                 </button>
@@ -614,7 +614,7 @@ export default function CashDashboard() {
                                         filteredManual.map((item) => (
                                             <tr
                                                 key={item.id}
-                                                className="border-b border-black/5 last:border-0 hover:bg-[#FAFAF8] transition"
+                                                className="border-b border-black/5 last:border-0 hover:bg-[#FDF7F5] transition"
                                             >
                                                 <td className="p-4 text-[12px] text-black/60">
                                                     {new Date(
@@ -633,7 +633,7 @@ export default function CashDashboard() {
                                                 <td>
                                                     <span
                                                         className={`text-[10px] font-semibold tracking-wide uppercase px-2 py-1 rounded-full ${item.type === "IN"
-                                                                ? "bg-[#0B6E4F]/10 text-[#0B6E4F]"
+                                                                ? "bg-[#A80E33]/10 text-[#A80E33]"
                                                                 : "bg-red-50 text-red-600"
                                                             }`}
                                                     >
@@ -648,7 +648,7 @@ export default function CashDashboard() {
                                                 </td>
                                                 <td
                                                     className={`text-right font-mono font-semibold ${item.type === "IN"
-                                                            ? "text-[#0B6E4F]"
+                                                            ? "text-[#A80E33]"
                                                             : "text-red-600"
                                                         }`}
                                                 >
@@ -695,7 +695,7 @@ export default function CashDashboard() {
                                                 entries)
                                             </td>
                                             <td className="text-right font-mono font-bold">
-                                                <span className="text-emerald-700">
+                                                <span className="text-rose-700">
                                                     +
                                                     {manualTotals.filteredIn.toLocaleString()}
                                                 </span>
@@ -740,7 +740,7 @@ export default function CashDashboard() {
                                 <label className="text-xs font-semibold text-black/40 uppercase">
                                     Type
                                 </label>
-                                <div className="grid grid-cols-2 gap-2 mt-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
                                     <button
                                         onClick={() =>
                                             setForm({
@@ -750,7 +750,7 @@ export default function CashDashboard() {
                                             })
                                         }
                                         className={`py-2 rounded-xl text-sm font-medium border ${form.type === "IN"
-                                                ? "bg-[#0B6E4F] text-white"
+                                                ? "bg-[#A80E33] text-white"
                                                 : "bg-white"
                                             }`}
                                     >
@@ -843,7 +843,7 @@ export default function CashDashboard() {
                             <button
                                 onClick={handleSave}
                                 disabled={saving}
-                                className="w-full bg-[#14181C] text-white rounded-xl py-3 text-sm font-medium disabled:opacity-50"
+                                className="w-full bg-[#2A0D14] text-white rounded-xl py-3 text-sm font-medium disabled:opacity-50"
                             >
                                 {saving ? "Saving..." : "Save Entry"}
                             </button>

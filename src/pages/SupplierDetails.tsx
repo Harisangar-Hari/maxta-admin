@@ -212,7 +212,7 @@ export default function SupplierDetails() {
     // ============================
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans">
+            <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans">
                 <div className="max-w-3xl mx-auto space-y-3">
                     <div className="h-28 rounded-2xl bg-black/5 animate-pulse" />
                     <div className="h-10 rounded-xl bg-black/5 animate-pulse w-64" />
@@ -224,7 +224,7 @@ export default function SupplierDetails() {
 
     if (!data) {
         return (
-            <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans flex items-center justify-center">
+            <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans flex items-center justify-center">
                 <p className="text-black/40 text-sm">Supplier not found</p>
             </div>
         );
@@ -234,7 +234,7 @@ export default function SupplierDetails() {
     // RENDER
     // ============================
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="max-w-3xl mx-auto space-y-5">
                 {/* HEADER */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-black/5">
@@ -251,7 +251,7 @@ export default function SupplierDetails() {
                             <span
                                 className={`font-mono font-bold text-2xl tabular-nums ${totalOutstanding > 0
                                     ? "text-red-600"
-                                    : "text-[#0B6E4F]"
+                                    : "text-[#A80E33]"
                                     }`}
                             >
                                 Rs {totalOutstanding.toLocaleString()}
@@ -263,7 +263,7 @@ export default function SupplierDetails() {
                         onClick={() =>
                             navigate(`/suppliers/${data.id}/ledger`)
                         }
-                        className="bg-[#14181C] hover:bg-black text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shrink-0"
+                        className="bg-[#2A0D14] hover:bg-black text-white px-4 py-2.5 rounded-xl font-medium text-[14px] cursor-pointer transition shrink-0"
                     >
                         View ledger
                     </button>
@@ -273,14 +273,14 @@ export default function SupplierDetails() {
                 {(data.advanceBalance > 0 || data.pendingAdvance > 0) && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {data.advanceBalance > 0 && (
-                            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 shadow-sm">
+                            <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 shadow-sm">
                                 <p className="text-[10px] tracking-widest uppercase text-black/50 font-semibold">
                                     Available Advance
                                 </p>
-                                <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-emerald-700">
+                                <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-rose-700">
                                     Rs {data.advanceBalance.toLocaleString()}
                                 </p>
-                                <p className="text-[11px] text-emerald-600 mt-0.5">
+                                <p className="text-[11px] text-rose-600 mt-0.5">
                                     Supplier owes you this amount
                                 </p>
                             </div>
@@ -307,7 +307,7 @@ export default function SupplierDetails() {
                     <button
                         onClick={() => setTab("overview")}
                         className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "overview"
-                            ? "bg-[#14181C] text-white"
+                            ? "bg-[#2A0D14] text-white"
                             : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -317,7 +317,7 @@ export default function SupplierDetails() {
                     <button
                         onClick={() => setTab("invoices")}
                         className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "invoices"
-                            ? "bg-[#14181C] text-white"
+                            ? "bg-[#2A0D14] text-white"
                             : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -327,7 +327,7 @@ export default function SupplierDetails() {
                     <button
                         onClick={() => setTab("payments")}
                         className={`px-4 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition flex-1 sm:flex-none ${tab === "payments"
-                            ? "bg-[#0B6E4F] text-white"
+                            ? "bg-[#A80E33] text-white"
                             : "text-black/50 hover:text-black/70"
                             }`}
                     >
@@ -338,7 +338,7 @@ export default function SupplierDetails() {
                 {/* OVERVIEW */}
                 {tab === "overview" && (
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-black/5 space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                                     Total purchases
@@ -360,13 +360,13 @@ export default function SupplierDetails() {
 
                         {/* ✅ Advance summary in overview */}
                         {(data.advanceBalance > 0 || data.pendingAdvance > 0) && (
-                            <div className="pt-4 border-t border-black/5 grid grid-cols-2 gap-4">
+                            <div className="pt-4 border-t border-black/5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {data.advanceBalance > 0 && (
                                     <div>
                                         <p className="text-[11px] font-semibold tracking-widest text-black/40 uppercase">
                                             Available Advance
                                         </p>
-                                        <p className="font-mono text-xl font-semibold mt-1 text-emerald-700">
+                                        <p className="font-mono text-xl font-semibold mt-1 text-rose-700">
                                             Rs {data.advanceBalance.toLocaleString()}
                                         </p>
                                     </div>
@@ -446,7 +446,7 @@ export default function SupplierDetails() {
                                 type="button"
                                 onClick={() => setPayMode("auto")}
                                 className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${payMode === "auto"
-                                    ? "bg-[#4338CA] text-white"
+                                    ? "bg-[#7A1436] text-white"
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -457,7 +457,7 @@ export default function SupplierDetails() {
                                 type="button"
                                 onClick={() => setPayMode("select")}
                                 className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${payMode === "select"
-                                    ? "bg-[#4338CA] text-white"
+                                    ? "bg-[#7A1436] text-white"
                                     : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
@@ -486,7 +486,7 @@ export default function SupplierDetails() {
                                                     )
                                             );
                                         }}
-                                        className="text-xs text-[#4338CA] font-medium hover:underline"
+                                        className="text-xs text-[#7A1436] font-medium hover:underline"
                                     >
                                         {selectedPurchaseIds.length ===
                                             unpaidPurchases.length
@@ -495,7 +495,7 @@ export default function SupplierDetails() {
                                     </button>
                                 </div>
 
-                                <div className="border border-black/10 rounded-xl max-h-56 overflow-y-auto bg-[#FAFAF8]">
+                                <div className="border border-black/10 rounded-xl max-h-56 overflow-y-auto bg-[#FDF7F5]">
                                     {unpaidPurchases.length === 0 ? (
                                         <p className="p-4 text-center text-sm text-black/40">
                                             No unpaid invoices
@@ -510,7 +510,7 @@ export default function SupplierDetails() {
                                                 <label
                                                     key={p.id}
                                                     className={`flex items-center gap-3 p-3 border-b border-black/5 last:border-0 cursor-pointer hover:bg-white transition ${checked
-                                                        ? "bg-blue-50/40"
+                                                        ? "bg-purple-50/40"
                                                         : ""
                                                         }`}
                                                 >
@@ -545,7 +545,7 @@ export default function SupplierDetails() {
                                                                 );
                                                             }
                                                         }}
-                                                        className="w-4 h-4 accent-[#4338CA]"
+                                                        className="w-4 h-4 accent-[#7A1436]"
                                                     />
                                                     <div className="flex-1 min-w-0">
                                                         <p className="font-mono text-[13px] font-medium truncate">
@@ -594,7 +594,7 @@ export default function SupplierDetails() {
                                     )
                                 }
                                 placeholder="Enter amount"
-                                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                className="w-full border border-black/10 bg-[#FDF7F5] p-3 rounded-xl font-mono text-[16px] outline-none focus:ring-2 focus:ring-[#7A1436]/30 focus:border-[#7A1436] transition"
                             />
                             <button
                                 type="button"
@@ -605,7 +605,7 @@ export default function SupplierDetails() {
                                             : totalUnpaid
                                     )
                                 }
-                                className="mt-1 text-xs text-[#4338CA] font-medium hover:underline"
+                                className="mt-1 text-xs text-[#7A1436] font-medium hover:underline"
                             >
                                 Set to{" "}
                                 {payMode === "select"
@@ -625,14 +625,14 @@ export default function SupplierDetails() {
                             (payMode === "auto"
                                 ? unpaidPurchases.length > 0
                                 : selectedPurchaseIds.length > 0) && (
-                                <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-1">
-                                    <p className="text-[11px] font-semibold text-blue-900 uppercase tracking-wider">
+                                <div className="bg-purple-50 border border-purple-200 rounded-xl p-3 space-y-1">
+                                    <p className="text-[11px] font-semibold text-purple-900 uppercase tracking-wider">
                                         Allocation Preview
                                     </p>
                                     {allocationPreview.rows.map((r) => (
                                         <div
                                             key={r.invoice}
-                                            className="flex justify-between text-[12px] text-blue-900"
+                                            className="flex justify-between text-[12px] text-purple-900"
                                         >
                                             <span className="font-mono">
                                                 {r.invoice}
@@ -644,7 +644,7 @@ export default function SupplierDetails() {
                                         </div>
                                     ))}
                                     {allocationPreview.advance > 0 && (
-                                        <div className="flex justify-between text-[12px] text-amber-700 font-semibold border-t border-blue-200 pt-1 mt-1">
+                                        <div className="flex justify-between text-[12px] text-amber-700 font-semibold border-t border-purple-200 pt-1 mt-1">
                                             <span>→ Advance (pending)</span>
                                             <span className="font-mono">
                                                 Rs{" "}
@@ -667,7 +667,7 @@ export default function SupplierDetails() {
                                         e.target.value as "Cash" | "Cheque"
                                     )
                                 }
-                                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl cursor-pointer text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-[#FDF7F5] p-3 rounded-xl cursor-pointer text-[14px] outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             >
                                 <option value="Cash">Cash</option>
                                 <option value="Cheque">Cheque</option>
@@ -677,7 +677,7 @@ export default function SupplierDetails() {
                         {/* Cheque fields */}
                         {paymentMethod === "Cheque" && (
                             <>
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label className="text-[13px] text-black/60 font-medium block mb-1">
                                             Cheque Number *
@@ -691,7 +691,7 @@ export default function SupplierDetails() {
                                                 )
                                             }
                                             placeholder="e.g. 123456"
-                                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl font-mono text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                            className="w-full border border-black/10 bg-[#FDF7F5] p-3 rounded-xl font-mono text-sm outline-none focus:ring-2 focus:ring-[#7A1436]/30 focus:border-[#7A1436] transition"
                                         />
                                     </div>
                                     <div>
@@ -704,7 +704,7 @@ export default function SupplierDetails() {
                                             onChange={(e) =>
                                                 setChequeDate(e.target.value)
                                             }
-                                            className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#4338CA]/30 focus:border-[#4338CA] transition"
+                                            className="w-full border border-black/10 bg-[#FDF7F5] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#7A1436]/30 focus:border-[#7A1436] transition"
                                         />
                                     </div>
                                 </div>
@@ -728,7 +728,7 @@ export default function SupplierDetails() {
                                 value={payNotes}
                                 onChange={(e) => setPayNotes(e.target.value)}
                                 placeholder="Any remarks…"
-                                className="w-full border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                                className="w-full border border-black/10 bg-[#FDF7F5] p-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#A80E33]/30 focus:border-[#A80E33] transition"
                             />
                         </div>
 
@@ -745,7 +745,7 @@ export default function SupplierDetails() {
                                 (paymentMethod === "Cheque" &&
                                     (!chequeNumber.trim() || !chequeDate))
                             }
-                            className="w-full bg-[#0B6E4F] hover:bg-[#0A5F44] text-white p-3.5 rounded-2xl font-semibold tracking-wide cursor-pointer transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full bg-[#A80E33] hover:bg-[#8A0B2A] text-white p-3.5 rounded-2xl font-semibold tracking-wide cursor-pointer transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {submitting
                                 ? "Processing…"

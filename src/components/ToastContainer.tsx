@@ -14,7 +14,7 @@ export default function ToastContainer() {
             transition-all duration-300
             cursor-pointer
             ${t.type === "success"
-                            ? "bg-green-600"
+                            ? "bg-rose-600"
                             : t.type === "error"
                                 ? "bg-red-600"
                                 : "bg-gray-800"
